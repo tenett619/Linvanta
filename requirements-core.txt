@@ -1,0 +1,9 @@
+# Modern FastAPI / React backend, Demo and frozen manufacturing planning.
+# Includes the HTTP client used by the existing connector and AI provider.
+# Does not install DuckDB, model-training packages, Streamlit or test tools.
+fastapi>=0.115,<1
+pydantic>=2.7,<3
+sqlalchemy>=2,<3
+requests>=2.32,<3
+python-dotenv>=1.0,<2
+uvicorn>=0.30,<1

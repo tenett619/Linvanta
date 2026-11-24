@@ -1,0 +1,3 @@
+classification,id,name,role
+SYNTHETIC,LNV-SYN-MFG-v1-WH-RAW,LNV-SYN-MFG-v1-WH-RAW,raw_material
+SYNTHETIC,LNV-SYN-MFG-v1-WH-FG,LNV-SYN-MFG-v1-WH-FG,finished_goods

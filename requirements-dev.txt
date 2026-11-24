@@ -1,0 +1,8 @@
+# Existing backend regression suite, including legacy analytics and DuckDB tests.
+-r requirements.txt
+-r data/olist/requirements.txt
+
+pytest>=8,<10
+httpx>=0.28,<1
+# Optional model tests additionally need evaluation/requirements.txt under
+# data/manufacturing_synthetic/ and a compatible OpenMP runtime on macOS.

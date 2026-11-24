@@ -1,0 +1,8 @@
+# Compatibility application runtime: modern FastAPI plus the legacy Streamlit UI.
+# For the standalone React/manufacturing demo, use requirements-core.txt instead.
+# Tests: requirements-dev.txt. Analytics: data/olist/requirements.txt.
+-r requirements-core.txt
+
+streamlit>=1.41,<2
+pandas>=2.2,<4
+plotly>=5.24,<7

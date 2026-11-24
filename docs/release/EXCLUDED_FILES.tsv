@@ -1,0 +1,64 @@
+path	reason
+*.log	Runtime logs
+.env	Private configuration: metadata only, not content-read
+.pytest_cache/	Generated cache
+.venv/	Local environment
+CHANGELOG.md	Historical/experimental documentation not needed by standalone demo
+Dockerfile	Legacy development entry point/roadmap: absent from clean release; original files/history preserved
+__pycache__/	Generated cache
+app.py	Legacy development entry point/roadmap: absent from clean release; original files/history preserved
+backups/	Any local backup/site artifacts
+data/erpnext_analytics/erpnext_analytics.duckdb	Private analytics snapshot
+data/erpnext_inventory.sqlite3	Private inventory snapshot
+data/erpnext_seed/PHASE_5B_READINESS.md	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/README.md	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/bulk_runner.py	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/import_bulk.py	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/import_pilot.py	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/items.csv	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/manifest.json	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/purchase_order_items.csv	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/purchase_orders.csv	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/purchase_receipt_items.csv	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/purchase_receipts.csv	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/reorder_policies.csv	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/stock_movements.csv	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/suppliers.csv	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/validate_seed_data.py	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/erpnext_seed/valuation.py	Administrative import package/dependent tests: operational identity and scope review; excluded together
+data/manufacturing_synthetic/evaluation/results_v1/forecast_and_replenishment.html	Bundled vendor JavaScript/notice review pending; frozen CSV evidence retained
+data/olist/processed/README.md	Third-party source/processed manifests and historical reports not needed by standalone demo
+data/olist/processed/manifest.json	Third-party source/processed manifests and historical reports not needed by standalone demo
+data/olist/processed/olist_analytics.duckdb	Private third-party-derived database
+data/olist/raw/	Third-party raw datasets; no content scanned
+data/olist/reports/etl_report.md	Third-party source/processed manifests and historical reports not needed by standalone demo
+data/olist/reports/kpi_definitions.md	Third-party source/processed manifests and historical reports not needed by standalone demo
+data/simulation.sqlite3	Local generated Demo database; fresh demo initializes its own
+docs/MANUFACTURING_FORECAST_PLAN.md	Historical/experimental documentation not needed by standalone demo
+docs/PHASE_7B_3_ERPNEXT_PREFLIGHT.md	Historical/experimental documentation not needed by standalone demo
+docs/PROJECT_HANDOFF.md	Historical/experimental documentation not needed by standalone demo
+docs/ROADMAP.md	Legacy development entry point/roadmap: absent from clean release; original files/history preserved
+docs/agent_benchmark_6b1_results.json	Historical/experimental documentation not needed by standalone demo
+docs/agent_benchmark_results.json	Historical/experimental documentation not needed by standalone demo
+docs/agent_benchmark_windows_results.json	Historical/experimental documentation not needed by standalone demo
+docs/reports/GATE_A_2_MANUFACTURING_SOURCE_AUDIT.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/INTEGRATION_VALIDATION_AND_SCENARIO_ANALYSIS_V1.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/INVENTORY_OPTIMIZATION_V1_IMPLEMENTATION.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/LINVANTA_MODULE_STATUS_AND_MRP_PLAN.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/MRP_ENGINE_V1_IMPLEMENTATION.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/MRP_INVENTORY_INTEGRATION_V1.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/PHASE_7B_3_GATE_A_EVIDENCE_CONSOLIDATION.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/PHASE_7B_3_REMEDIATION_PLAN.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/PROCUREMENT_INTELLIGENCE_DATA_AUDIT.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/PROCUREMENT_INTELLIGENCE_V1_IMPLEMENTATION.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/V1_CLEAN_INSTALL_AND_DEMO_VALIDATION.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/V1_RELEASE_FILE_INVENTORY.md	Historical/experimental documentation not needed by standalone demo
+docs/reports/V1_RELEASE_MINIMAL_FIXES.md	Historical/experimental documentation not needed by standalone demo
+frontend/dist/	Generated build output
+frontend/node_modules/	Dependency cache
+frontend/tests/intelligence.browser.mjs	Historical environment-specific browser harness; existing Node tests retained
+tests/fixtures/erpnext_fifo_16_54.json	Administrative import package/dependent tests: operational identity and scope review; excluded together
+tests/test_erpnext_bulk_import.py	Administrative import package/dependent tests: operational identity and scope review; excluded together
+tests/test_erpnext_pilot_import.py	Administrative import package/dependent tests: operational identity and scope review; excluded together
+docs/DATA_LINEAGE_AUDIT.md	Historical local audit references withheld ERPNext seed tools; public architecture and README retained
+docs/AGENT_BENCHMARK_RESULTS.md	Historical model benchmark, outside standalone release acceptance; source guide retained

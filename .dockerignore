@@ -1,0 +1,76 @@
+# Defensive context filtering only. The legacy Dockerfile is NOT a v1.0 deployment.
+# Local configuration and credentials (including public templates for caution).
+**/.env
+**/.env.*
+**/.streamlit/secrets.toml
+**/credentials
+**/credentials.*
+**/secrets
+**/secrets.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/.aws
+**/.ssh
+**/.npmrc
+
+# Database files, sidecars, dumps, backups and site configuration.
+**/*.sqlite*
+**/*.db
+**/*.db-*
+**/*.duckdb*
+**/*.sql.gz
+**/*backup*.sql
+**/*-database.sql
+**/dump.sql
+**/*.dump
+**/*.bak
+**/*.tgz
+**/*.tar
+**/*.tar.gz
+**/*.zip
+**/backup
+**/backups
+**/private-backups
+**/*backup*/**
+**/site_config.json
+**/common_site_config.json
+**/erpnext_config.json
+**/sites
+**/frappe-bench
+**/ERPNext-Lab
+**/erpnext-lab
+data/olist/raw
+
+# Repository internals, dependencies, generated output and temporary state.
+**/.git
+**/.venv
+**/venv
+**/env
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.cache
+**/dist
+**/build
+**/coverage
+**/htmlcov
+**/.coverage*
+**/*.egg-info
+**/*.py[cod]
+**/*.log
+**/logs
+**/*.tmp
+**/*.temp
+**/tmp
+**/temp
+**/.tmp
+**/*.swp
+**/*~
+**/.DS_Store
+
+# Keep application source, SQL model files, manufacturing v1 CSVs/manifests and
+# frozen forecast outputs available. Do not blanket-exclude data/ or *.csv.

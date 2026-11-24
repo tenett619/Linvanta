@@ -1,0 +1,33 @@
+.analyst { display: grid; gap: var(--space-4); max-width: 920px; }
+.analyst-heading, .analyst-tools, .analyst-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.analyst-heading { justify-content: space-between; }
+.analyst-heading h1, .analyst-heading p { margin: 0; }
+.analyst-examples { display: grid; gap: var(--space-2); }
+.analyst-examples button { text-align: left; color: var(--accent); background: var(--accent-soft); }
+.analyst-history { max-height: min(60vh, 640px); overflow-y: auto; }
+.analyst-history article + article { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.analyst-question { margin: 0 0 var(--space-3); padding: var(--space-3); background: var(--surface-muted); border-radius: var(--radius-sm); }
+.analyst-answer { padding: 0 var(--space-3); }
+.analyst-answer p, .analyst-question { white-space: pre-wrap; overflow-wrap: anywhere; }
+.analyst-sources { padding-left: var(--space-5); font-size: var(--text-sm); color: var(--muted); overflow-wrap: anywhere; }
+.analyst-composer { display: grid; gap: var(--space-2); }
+.analyst-composer textarea { resize: vertical; width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-3); font: inherit; }
+.analyst-composer button[type=submit] { color: var(--surface); background: var(--accent); }
+.analyst-answer details { margin-block: var(--space-2); }
+.analyst-answer summary { cursor: pointer; }
+.analyst-answer pre { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: var(--space-1); }
+.analyst-answer .notice { margin-block: var(--space-2); }
+
+.analyst-evidence { margin-block: 1rem; min-width: 0; }
+.analyst-evidence h3 { margin: 0 0 .65rem; }
+.analyst-evidence p, .analyst-coverage p { margin: .35rem 0; }
+.analyst-table-scroll { max-width: 100%; overflow-x: auto; }
+.analyst-evidence table { width: 100%; min-width: 39rem; border-collapse: collapse; }
+.analyst-evidence th, .analyst-evidence td {
+  text-align: left;
+  padding: .55rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line, #d8e0eb);
+}
+.analyst-risks { display: grid; gap: .75rem; padding-inline-start: 1.5rem; }
+.analyst-risks li { padding-block: .3rem; }

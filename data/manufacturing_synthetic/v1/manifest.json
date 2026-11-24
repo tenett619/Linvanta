@@ -1,0 +1,128 @@
+{
+  "classification": "SYNTHETIC",
+  "company": "Linvanta Test Company",
+  "currency": "USD",
+  "dataset_id": "LNV-SYN-MFG-v1",
+  "end": "2026-11-15",
+  "erpnext_import_status": "NOT_IMPORTED",
+  "files": {
+    "bom_lines.csv": {
+      "rows": 50,
+      "sha256": "875ad8e433e1399cf0ddac8b491399b7b41578269d84fa11112ecf099cf5caf2"
+    },
+    "boms.csv": {
+      "rows": 10,
+      "sha256": "1e9c419666cde39615d961587f8aa38e2cd978e091c5f07050c22e16abb77fde"
+    },
+    "config.json": {
+      "sha256": "8d8aad15ee568f86257d37c52b30b1f795c794f4dfc816311ec9fee623a0f07c"
+    },
+    "customers.csv": {
+      "rows": 1,
+      "sha256": "a0b1b3a1599b3b1bff7b9c3c8ec7123641f37656f7dfa18843f4312aa6fd9915"
+    },
+    "delivery_lines.csv": {
+      "rows": 1170,
+      "sha256": "569e5fe977fed6dcef0e4912f113d168c51e162febf0ac3687d320a03a43f7bd"
+    },
+    "delivery_notes.csv": {
+      "rows": 104,
+      "sha256": "1146acb2c1bf6c7f9da258a24d0f5b08436a8b114329a508b6fc4a786d2608a1"
+    },
+    "ending_inventory.csv": {
+      "rows": 40,
+      "sha256": "ffca5b46c93b7789563a19734ae1f90a5318291cba14619fe5a51992f429b5a5"
+    },
+    "inventory_movements.csv": {
+      "rows": 5008,
+      "sha256": "516d0059d3b26a6f5ea9d531b02214fb1eda4e2e01fc6d4e87e710d9fc5bede5"
+    },
+    "items.csv": {
+      "rows": 40,
+      "sha256": "25503a9f029c60291db3ac1e57569cbd2f2700e33b5d188ce8f1d89ac442b85d"
+    },
+    "manufacturing_entries.csv": {
+      "rows": 507,
+      "sha256": "f26a61c563cfd0a28141b7fc33765739b0ca5dcea52b46597ff76a08b890b0d7"
+    },
+    "manufacturing_lines.csv": {
+      "rows": 3042,
+      "sha256": "0b728ff97f40c7ac7f3c57d91b3d4da87a4af5acab0a24483366d2e91bd19708"
+    },
+    "opening_stock.csv": {
+      "rows": 40,
+      "sha256": "85034a8d61959853966261f2867204adeaee7d0f16c162eb52c65c525f496b2c"
+    },
+    "purchase_lines.csv": {
+      "rows": 720,
+      "sha256": "ed60dcec9b702efcc27e9a781f211827a5d0ca26eeff000aad68ff121e0bf97b"
+    },
+    "purchase_orders.csv": {
+      "rows": 240,
+      "sha256": "831c9e4b0205c48a24660861db67a2dd9a777a6ea539fe835fea6ba81d3116cd"
+    },
+    "purchase_receipts.csv": {
+      "rows": 252,
+      "sha256": "a2efbcf9875826394fc976fc0ca9bc5da89d92cd13e2464c1f7446a7d2beed24"
+    },
+    "quality_report.json": {
+      "sha256": "034fe4be634318bc6e21438667ff59f15ee5306a0ae47cbdcfaec55d9211d05c"
+    },
+    "receipt_lines.csv": {
+      "rows": 756,
+      "sha256": "0a7dac9d33b09e9e53173f2d41a1c16555e66fad9d69eb6d4ce13317a50b0848"
+    },
+    "sales_lines.csv": {
+      "rows": 1040,
+      "sha256": "96c2d1d03f4edac7eb5468ca89022bb957715192ccb827811197cf961f63efaf"
+    },
+    "sales_orders.csv": {
+      "rows": 104,
+      "sha256": "3ac5a2d05a2ad705e242d72ee153802fac22e5de82181e586341bfb9f31ef27d"
+    },
+    "sales_reconciliation.csv": {
+      "rows": 1040,
+      "sha256": "99401062e0ddf791aab97073721ed0c2f0ea05a64c2f86cf71642a97e0d4f540"
+    },
+    "stock_allocations.csv": {
+      "rows": 4799,
+      "sha256": "ad872f834be90e71f29d2b38c361697869cbdd438db92bab1e46a423c64a6348"
+    },
+    "supplier_lead_times.csv": {
+      "rows": 720,
+      "sha256": "4aca94126abce3bf98fab32a6dc40ac73482bedeff717d6e84e31cf6b5d05f8f"
+    },
+    "suppliers.csv": {
+      "rows": 5,
+      "sha256": "06cca92fedbc3a8a0200b3c0c834942e5c7e83b00db7dcc2453298056932be36"
+    },
+    "warehouses.csv": {
+      "rows": 2,
+      "sha256": "8f0359df9bc3491730c5b8a15fd2c419a8922fb3a82a82f3d897c3b301059cdf"
+    },
+    "weekly_consumption.csv": {
+      "rows": 3120,
+      "sha256": "a16253a790a6e3cb1179f2a47f54e45d7219c26dd68b06cb6a086dbe913e57f9"
+    },
+    "weekly_demand.csv": {
+      "rows": 1040,
+      "sha256": "8300d54c3267f1f75b1bb11b35ca831ee10f74c0eb441d4b061d936d9397f04e"
+    },
+    "weekly_fulfillment.csv": {
+      "rows": 1040,
+      "sha256": "a287bbec5f289300d9de3f182327fbf5853ac1c5596bee7270e5846de294b99b"
+    },
+    "work_order_materials.csv": {
+      "rows": 2600,
+      "sha256": "930f9102a3140dfd359ab8d8c69a00f8650bdd57bc8b7c957a9af623700a552d"
+    },
+    "work_orders.csv": {
+      "rows": 520,
+      "sha256": "5235a2e2404897a002fa33e4d18d84bd5ba4c8801dd1e61e71e7617b8bc1f23a"
+    }
+  },
+  "generator_sha256": "f4ec145f167c2b55fb4f8a9475333db2c12f25c09ac2efc923672190efa90585",
+  "seed": 7041,
+  "start": "2024-11-18",
+  "validator_sha256": "7e92c68541baaba9c2c859d568b86598592fe0ba8c7976f83d00e249d3297399"
+}

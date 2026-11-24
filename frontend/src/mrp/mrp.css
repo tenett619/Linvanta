@@ -1,0 +1,19 @@
+.mrp-page { display: grid; gap: 1rem; min-width: 0; }
+.mrp-page h1, .mrp-page h2 { margin-top: 0; }
+.mrp-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.mrp-controls label { display: grid; gap: .35rem; min-width: 10rem; }
+.mrp-controls .mrp-check { display: flex; align-items: center; flex-basis: 100%; }
+.mrp-controls select[multiple] { min-height: 8rem; max-width: 28rem; }
+.mrp-controls p { flex-basis: 100%; margin: 0; }
+.mrp-page details summary { cursor: pointer; }
+.mrp-page .table-wrap { max-width: 100%; overflow-x: auto; }
+@media (max-width: 640px) {
+  .mrp-controls label { min-width: 0; width: 100%; }
+  .mrp-controls select, .mrp-controls input { max-width: 100%; }
+  .mrp-controls .mrp-check { width: auto; }
+}
+.mrp-page { grid-template-columns: minmax(0, 1fr); }
+.mrp-page > div { min-width: 0; }
+.mrp-page .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+
+.mrp-page .scenario-case { display: flex; flex-wrap: wrap; gap: var(--space-3); width: 100%; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }

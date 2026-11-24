@@ -1,0 +1,50 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+.streamlit/secrets.toml
+
+/data/*.sqlite3*
+/frontend/node_modules/
+/frontend/dist/
+
+# Local Olist source data
+/data/olist/raw/
+
+# Generated Olist analytical database
+/data/olist/processed/*.duckdb*
+/data/olist/processed/.build-*/
+
+# Generated ERPNext analytical snapshots
+/data/erpnext_analytics/*.duckdb*
+
+# Release safety: local credentials, databases, backups and runtime artifacts.
+**/.env
+**/.env.*
+!.env.example
+**/*.sqlite*
+**/*.duckdb*
+**/*.db
+**/*.db-*
+**/*.sql.gz
+**/*.dump
+**/*.bak
+**/*.tgz
+**/*.tar
+**/*.tar.gz
+**/*.zip
+**/backups/
+**/site_config.json
+**/common_site_config.json
+**/credentials.json
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.log
+**/.cache/
+**/node_modules/
+**/.venv/
+**/coverage/

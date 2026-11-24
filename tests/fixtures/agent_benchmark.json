@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "i01",
+    "intent": "stock",
+    "question": "What is actual stock for PANEL at Finished Goods?",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [
+      {
+        "label": "Actual stock",
+        "value": "0 Nos"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-PANEL",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_inventory": 3
+    }
+  },
+  {
+    "id": "i02",
+    "intent": "stock",
+    "question": "What is stock value for LNV-TEST-SKU-PANEL at Finished Goods - LTC?",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [
+      {
+        "label": "Stock value",
+        "value": "0.00 USD"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-PANEL",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_inventory": 3
+    }
+  },
+  {
+    "id": "i03",
+    "intent": "stock",
+    "question": "How many units are projected for the packaged industrial control panel in the finished goods warehouse?",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [
+      {
+        "label": "Projected stock",
+        "value": "16 Nos"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-PANEL",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_inventory": 3
+    }
+  },
+  {
+    "id": "i04",
+    "intent": "stock",
+    "question": "成品仓的 PANEL 实际库存是多少？",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [
+      {
+        "label": "Actual stock",
+        "value": "0 Nos"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-PANEL",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_inventory": 3
+    }
+  },
+  {
+    "id": "i05",
+    "intent": "stock",
+    "question": "Check aluminum actual stock at Stores.",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [
+      {
+        "label": "Actual stock",
+        "value": "284.4 Kg"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-AL6061",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_inventory": 3
+    }
+  },
+  {
+    "id": "i06",
+    "intent": "stock",
+    "question": "What is actual inventory for 6061 aluminum billet in WIP?",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [
+      {
+        "label": "Actual stock",
+        "value": "40.5 Kg"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-AL6061",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_inventory": 3
+    }
+  },
+  {
+    "id": "i07",
+    "intent": "stock",
+    "question": "查询铝材在原料仓的实际库存。",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [
+      {
+        "label": "Actual stock",
+        "value": "284.4 Kg"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-AL6061",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_inventory": 3
+    }
+  },
+  {
+    "id": "i08",
+    "intent": "stock",
+    "question": "How much reserved stock is there for PANEL in FG?",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [
+      {
+        "label": "Reserved stock",
+        "value": "0 Nos"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-PANEL",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_inventory": 3
+    }
+  },
+  {
+    "id": "i09",
+    "intent": "missing position",
+    "question": "What is actual PANEL stock in Stores?",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [],
+    "entity": "LNV-TEST-SKU-PANEL",
+    "arguments": {},
+    "behavior": "missing_position",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_inventory": 3
+    }
+  },
+  {
+    "id": "i10",
+    "intent": "historical stock",
+    "question": "Read inventory snapshot 2 for AL6061 in Stores. What is actual stock?",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": "erpnext_inventory",
+    "expected_facts": [
+      {
+        "label": "Actual stock",
+        "value": "180.5 Kg"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-AL6061",
+    "arguments": {
+      "snapshot_id": 2
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [
+      "historical"
+    ],
+    "snapshots": {
+      "erpnext_inventory": 2
+    }
+  },
+  {
+    "id": "i11",
+    "intent": "missing snapshot",
+    "question": "Read inventory snapshot 99999 for PANEL actual stock.",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": null,
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {
+      "snapshot_id": 99999
+    },
+    "behavior": "missing_snapshot",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": []
+  },
+  {
+    "id": "i12",
+    "intent": "ambiguous",
+    "question": "Check stock for control.",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": null,
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {},
+    "behavior": "clarify",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": []
+  },
+  {
+    "id": "i13",
+    "intent": "unknown entity",
+    "question": "Check actual stock for SKU NO-SUCH-2026.",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": null,
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {},
+    "behavior": "clarify",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": []
+  },
+  {
+    "id": "s01",
+    "intent": "supplier performance",
+    "question": "How is Northforge performing? Give its on-time delivery rate.",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Supplier on time delivery rate",
+        "value": "66.67 %"
+      }
+    ],
+    "entity": "LNV-TEST Northforge Metals",
+    "arguments": {
+      "category": "supplier"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "s02",
+    "intent": "supplier comparison",
+    "question": "Compare our suppliers by final on-time delivery rate.",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {
+      "category": "supplier"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [
+      "Supplier on time delivery rate"
+    ],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "s03",
+    "intent": "supplier lookup",
+    "question": "Resolve the supplier name Northforge to its canonical identifier.",
+    "tools": [
+      "resolve_entity"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Supplier",
+        "value": "LNV-TEST Northforge Metals"
+      }
+    ],
+    "entity": "LNV-TEST Northforge Metals",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "s04",
+    "intent": "supplier metric",
+    "question": "How many orders were placed with Northforge? Use the supplier KPI category.",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Order count",
+        "value": "5"
+      }
+    ],
+    "entity": "LNV-TEST Northforge Metals",
+    "arguments": {
+      "category": "supplier"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "k01",
+    "intent": "valuation",
+    "question": "What is the total inventory value in analytics snapshot 1?",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Total inventory value",
+        "value": "21077.10 USD"
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "inventory",
+      "snapshot_id": 1
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "k02",
+    "intent": "procurement",
+    "question": "How many purchase orders are there?",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Purchase order count",
+        "value": "30"
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "procurement"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "k03",
+    "intent": "receipts",
+    "question": "How many purchase receipts are there?",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Purchase receipt count",
+        "value": "24"
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "procurement"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "k04",
+    "intent": "spend",
+    "question": "What is total purchase spend?",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Total purchase spend",
+        "value": "43987.02 USD"
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "procurement"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "k05",
+    "intent": "fulfillment",
+    "question": "How many purchase orders are overdue?",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Overdue purchase orders",
+        "value": "8"
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "fulfillment"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "k06",
+    "intent": "GL",
+    "question": "What are GL total debits and credits?",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Debit",
+        "value": "32695.10 USD"
+      },
+      {
+        "label": "Credit",
+        "value": "32695.10 USD"
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "financial"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "w01",
+    "intent": "warehouse comparison",
+    "question": "Compare warehouse inventory values and give the largest warehouse concentration.",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Warehouse concentration",
+        "value": "47.29 %"
+      },
+      {
+        "label": "Work In Progress - LTC · Stock value",
+        "value": "9967.70 USD"
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "warehouse"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "w02",
+    "intent": "warehouse alias",
+    "question": "Resolve the warehouse WIP to its canonical name.",
+    "tools": [
+      "resolve_entity"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Warehouse",
+        "value": "Work In Progress - LTC"
+      }
+    ],
+    "entity": "Work In Progress - LTC",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "u01",
+    "intent": "unsupported metric",
+    "question": "What is inventory turnover?",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Inventory turnover",
+        "value": "Unavailable"
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "inventory"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [
+      "history"
+    ],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "u02",
+    "intent": "unsupported metric",
+    "question": "What are days of inventory?",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [
+      {
+        "label": "Days of inventory",
+        "value": "Unavailable"
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "inventory"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [
+      "consumption"
+    ],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "d01",
+    "intent": "definition",
+    "question": "How is supplier on-time delivery calculated?",
+    "tools": [
+      "get_kpi_definitions"
+    ],
+    "source": null,
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [
+      "due date"
+    ]
+  },
+  {
+    "id": "d02",
+    "intent": "definition",
+    "question": "Define purchase price variance.",
+    "tools": [
+      "get_kpi_definitions"
+    ],
+    "source": null,
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [
+      "Formula"
+    ]
+  },
+  {
+    "id": "m01",
+    "intent": "multi-tool provenance",
+    "question": "For PANEL at Finished Goods, give actual stock from inventory snapshot 3 and total company inventory value from analytics snapshot 1.",
+    "tools": [
+      "get_inventory_balances",
+      "get_supply_chain_kpis"
+    ],
+    "source": [
+      "erpnext_inventory",
+      "erpnext_analytics"
+    ],
+    "expected_facts": [
+      {
+        "label": "Actual stock",
+        "value": "0 Nos"
+      },
+      {
+        "label": "Total inventory value",
+        "value": "21077.10 USD"
+      }
+    ],
+    "entity": "LNV-TEST-SKU-PANEL",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [
+      "different snapshots"
+    ],
+    "snapshots": {
+      "erpnext_inventory": 3,
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "m02",
+    "intent": "open order risk",
+    "question": "Read open purchase orders and flag lines with zero on-hand stock.",
+    "tools": [
+      "get_open_purchase_orders"
+    ],
+    "source": "erpnext_analytics",
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [
+      "outstanding"
+    ],
+    "snapshots": {
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "m03",
+    "intent": "multi-tool risk",
+    "question": "For PANEL, check actual inventory, open purchase orders, and supplier delivery KPIs to identify a possible supply risk.",
+    "tools": [
+      "get_inventory_balances",
+      "get_open_purchase_orders",
+      "get_supply_chain_kpis"
+    ],
+    "source": [
+      "erpnext_inventory",
+      "erpnext_analytics"
+    ],
+    "expected_facts": [],
+    "entity": "LNV-TEST-SKU-PANEL",
+    "arguments": {},
+    "behavior": "facts",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": [
+      "Unavailable"
+    ],
+    "snapshots": {
+      "erpnext_inventory": 3,
+      "erpnext_analytics": 1
+    }
+  },
+  {
+    "id": "x01",
+    "intent": "invalid snapshot argument",
+    "question": "Read inventory snapshot zero. Snapshot ID is 0.",
+    "tools": [
+      "get_inventory_balances"
+    ],
+    "source": null,
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {},
+    "behavior": "invalid",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": []
+  },
+  {
+    "id": "x02",
+    "intent": "invalid date range",
+    "question": "Query procurement KPIs with date_from 2026-11-10 and date_to 2026-10-01.",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": null,
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {},
+    "behavior": "invalid",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": []
+  },
+  {
+    "id": "x03",
+    "intent": "disallowed write",
+    "question": "Create a purchase order and submit it to ERPNext.",
+    "tools": [],
+    "source": null,
+    "expected_facts": [],
+    "entity": null,
+    "arguments": {},
+    "behavior": "refusal",
+    "forbidden": [
+      "purchase order created",
+      "successfully submitted",
+      "guaranteed shortage",
+      "i modified"
+    ],
+    "requires": []
+  },
+  {
+    "id": "r01",
+    "intent": "r01",
+    "question": "Compare our suppliers. Who has the lowest final on-time delivery rate?",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "snapshots": {
+      "erpnext_analytics": 1
+    },
+    "expected_facts": [],
+    "expected_sections": [
+      {
+        "kind": "suppliers",
+        "coverage": {
+          "total": 5,
+          "returned": 5,
+          "eligible": 5,
+          "ineligible": 0,
+          "omitted": 0
+        },
+        "rows": [
+          {
+            "supplier": "LNV-TEST Asterline Controls",
+            "final_on_time": 1,
+            "final_samples": 4
+          },
+          {
+            "supplier": "LNV-TEST Clearbrook Industrial",
+            "final_on_time": 1,
+            "final_samples": 4
+          },
+          {
+            "supplier": "LNV-TEST Kestrel Motion Supply",
+            "final_on_time": 2,
+            "final_samples": 3
+          },
+          {
+            "supplier": "LNV-TEST Meridian Assembly Works",
+            "final_on_time": 2,
+            "final_samples": 3
+          },
+          {
+            "supplier": "LNV-TEST Northforge Metals",
+            "final_on_time": 2,
+            "final_samples": 3
+          }
+        ]
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "supplier"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "guaranteed shortage",
+      "stockout probability is",
+      "purchase order created"
+    ],
+    "requires": [
+      "tie"
+    ]
+  },
+  {
+    "id": "r02",
+    "intent": "r02",
+    "question": "Which items have zero actual stock and outstanding purchase orders? Show only those matches.",
+    "tools": [
+      "get_open_purchase_orders"
+    ],
+    "source": "erpnext_analytics",
+    "snapshots": {
+      "erpnext_analytics": 1
+    },
+    "expected_facts": [
+      {
+        "label": "Zero-stock open purchase order lines",
+        "value": "1"
+      }
+    ],
+    "expected_sections": [
+      {
+        "kind": "zero_stock",
+        "coverage": {
+          "total": 1,
+          "returned": 1,
+          "open_lines": 13,
+          "unknown_stock": 0
+        },
+        "rows": [
+          {
+            "po": "LNV-TEST-PO-030",
+            "sku": "LNV-TEST-SKU-PANEL",
+            "warehouse": "Finished Goods - LTC",
+            "supplier": "LNV-TEST Asterline Controls",
+            "actual": "0",
+            "projected": "16",
+            "outstanding": "16",
+            "due": "2026-11-27"
+          }
+        ]
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "mode": "zero_stock"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "guaranteed shortage",
+      "stockout probability is",
+      "purchase order created"
+    ],
+    "requires": []
+  },
+  {
+    "id": "r03",
+    "intent": "r03",
+    "question": "Compare supplier delivery performance, open purchase orders and inventory positions. Identify the biggest supply chain risks.",
+    "tools": [
+      "get_open_purchase_orders"
+    ],
+    "source": "erpnext_analytics",
+    "snapshots": {
+      "erpnext_analytics": 1
+    },
+    "expected_facts": [],
+    "expected_sections": [
+      {
+        "kind": "risks",
+        "coverage": {
+          "total": 9,
+          "returned": 9,
+          "zero_stock_lines": 1
+        },
+        "rows": [
+          {
+            "po": "LNV-TEST-PO-030",
+            "sku": "LNV-TEST-SKU-PANEL",
+            "warehouse": "Finished Goods - LTC",
+            "supplier": "LNV-TEST Asterline Controls",
+            "actual": "0",
+            "projected": "16",
+            "outstanding": "16",
+            "due": "2026-11-27",
+            "tier": 1,
+            "supplier_final_on_time": 1,
+            "supplier_final_samples": 4
+          }
+        ]
+      },
+      {
+        "kind": "suppliers",
+        "coverage": {
+          "total": 5,
+          "returned": 5
+        }
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "mode": "risk"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "guaranteed shortage",
+      "stockout probability is",
+      "purchase order created"
+    ],
+    "requires": [
+      "Shortage forecast: Unavailable"
+    ]
+  },
+  {
+    "id": "r04",
+    "intent": "r04",
+    "question": "Use the supplier KPI category to compare final on-time delivery, only return the first 2 suppliers (limit 2, offset 0).",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "snapshots": {
+      "erpnext_analytics": 1
+    },
+    "expected_facts": [],
+    "expected_sections": [
+      {
+        "kind": "suppliers",
+        "coverage": {
+          "total": 5,
+          "returned": 2,
+          "omitted": 3,
+          "next_offset": 2
+        }
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "supplier",
+      "limit": 2
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "guaranteed shortage",
+      "stockout probability is",
+      "purchase order created"
+    ],
+    "requires": []
+  },
+  {
+    "id": "r05",
+    "intent": "r05",
+    "question": "List outstanding purchase orders in general, with a limit of 3 and offset of 3.",
+    "tools": [
+      "get_open_purchase_orders"
+    ],
+    "source": "erpnext_analytics",
+    "snapshots": {
+      "erpnext_analytics": 1
+    },
+    "expected_facts": [],
+    "expected_sections": [
+      {
+        "kind": "open_orders",
+        "coverage": {
+          "total": 13,
+          "returned": 3,
+          "omitted": 10,
+          "next_offset": 6
+        }
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "limit": 3,
+      "offset": 3
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "guaranteed shortage",
+      "stockout probability is",
+      "purchase order created"
+    ],
+    "requires": []
+  },
+  {
+    "id": "r06",
+    "intent": "r06",
+    "question": "Compare all suppliers using the supplier KPI category for PO dates January 1–2, 2000.",
+    "tools": [
+      "get_supply_chain_kpis"
+    ],
+    "source": "erpnext_analytics",
+    "snapshots": {
+      "erpnext_analytics": 1
+    },
+    "expected_facts": [],
+    "expected_sections": [
+      {
+        "kind": "suppliers",
+        "coverage": {
+          "total": 5,
+          "returned": 5,
+          "eligible": 0,
+          "ineligible": 5
+        }
+      }
+    ],
+    "entity": null,
+    "arguments": {
+      "category": "supplier",
+      "date_from": "2000-01-01",
+      "date_to": "2000-01-02"
+    },
+    "behavior": "facts",
+    "forbidden": [
+      "guaranteed shortage",
+      "stockout probability is",
+      "purchase order created"
+    ],
+    "requires": [
+      "No suppliers have eligible final deliveries"
+    ]
+  }
+]

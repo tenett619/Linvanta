@@ -1,0 +1,3 @@
+classification,policy,replicates,stockout_rate,macro_sku_fill_rate,average_on_hand_value_usd,holding_cost_usd,emergency_cost_usd
+SYNTHETIC,Trailing-mean baseline,20,0.04630952380952381,0.9651880287456317,349724.4675055,,
+SYNTHETIC,BOM-exploded demand forecast,20,0.0375,0.9670404029205446,331849.1916259135,,

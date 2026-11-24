@@ -1,0 +1,390 @@
+{
+  "classification": "SYNTHETIC",
+  "code_sha256": {
+    "charts.py": "b48faaf756caa660733b60db5e9a85a906b980f95cd6eb86b0ebb545f99de986",
+    "forecast_protocol.py": "30c3140a8336a9b22c96bd8040361b6878fd321b4492c86f45a4b881065687c2",
+    "forecasting.py": "d263d55f4329ae647a2575f5d8ce15d4cc09b4628b073d089e66e7e5c97bbfe8",
+    "models.py": "c9a55c0d54435c098f49942d2aa22a48d23ccd874ea5a5b0943b02be93fd54ef",
+    "replenishment.py": "7626c07fccbe615b92046129265501e1773969b4d2795949ae8fadfb98738894",
+    "run.py": "e070803479637bef95926e4a0405535495a2fa74ea9a59f1dc9f860d500b3976"
+  },
+  "dataset_id": "LNV-SYN-MFG-v1",
+  "dataset_manifest_sha256": "a4bdc27d7609a174ae6fd2fb6864deacbb6e1ec04f6cd1fddfa0922f5706956c",
+  "dataset_seed": 7041,
+  "files": {
+    "actual_vs_predicted.csv": "6ddbe0a7cb77629bb10299aa0d9c3a04334f68114d863cfb07f1aa753b1a0f4d",
+    "forecast_accuracy.csv": "5ad42034a30aa89724c27380a9bd26572266e0bb6b447becbc3a9720551c4e2b",
+    "forecast_and_replenishment.html": "8fadbff0611f6f85b1cfe83cea11b76fd5965ca33482a7e1a7b85ed54a8b8d4f",
+    "replenishment_by_replication.csv": "ed5bf5cd1b9487bd200e40926d53c1f22e10d09de71d98b42e8732aceee43eae",
+    "replenishment_by_sku.csv": "2d7d97a18a8770ce011fede5907b8f4899a95f068dab68a1e189a04ead5caa06",
+    "replenishment_summary.csv": "47668c80924314c37622f3f1b58bd9f19db29c2c2c50484b34bcb5267ed7ab77",
+    "replenishment_weekly.csv": "90a653ee8856416ccf7809d68a01041283918e396a7d9577f063f66a615a403b"
+  },
+  "holdout_weeks": 26,
+  "horizons_weeks": [
+    1,
+    4
+  ],
+  "initial_training_weeks": 78,
+  "policy_forecast_selected_on_four_week_validation": "XGBoost pooled",
+  "runtime": {
+    "architecture": "arm64",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "platform": "Darwin",
+    "plotly": "6.9.0",
+    "python": "3.13.17",
+    "scipy": "1.18.1",
+    "statsmodels": "0.14.6",
+    "xgboost": "3.2.0"
+  },
+  "safety_stock_z": 1.28,
+  "selected_parameters": {
+    "actual_fulfillment": {
+      "ETS": {
+        "candidates": [
+          {
+            "parameters": {
+              "ets_trend": false
+            },
+            "wape_by_horizon": {
+              "1": 0.7428506272613068,
+              "4": 0.24440933768163833
+            }
+          },
+          {
+            "parameters": {
+              "ets_trend": true
+            },
+            "wape_by_horizon": {
+              "1": 0.7516840278116721,
+              "4": 0.2639797515668461
+            }
+          }
+        ],
+        "selected": {
+          "ets_trend": false
+        }
+      },
+      "Last observation": {
+        "candidates": [
+          {
+            "parameters": {},
+            "wape_by_horizon": {
+              "1": 1.0908248378127896,
+              "4": 0.9102458018982721
+            }
+          }
+        ],
+        "selected": {}
+      },
+      "Moving Average": {
+        "candidates": [
+          {
+            "parameters": {
+              "ma_window": 4
+            },
+            "wape_by_horizon": {
+              "1": 0.8638090824837813,
+              "4": 0.36310537843757607
+            }
+          },
+          {
+            "parameters": {
+              "ma_window": 8
+            },
+            "wape_by_horizon": {
+              "1": 0.8021316033364226,
+              "4": 0.28337795083962036
+            }
+          }
+        ],
+        "selected": {
+          "ma_window": 8
+        }
+      },
+      "XGBoost individual": {
+        "candidates": [
+          {
+            "parameters": {},
+            "wape_by_horizon": {
+              "1": 0.7491172557978082,
+              "4": 0.30831939205645165
+            }
+          }
+        ],
+        "selected": {}
+      },
+      "XGBoost pooled": {
+        "candidates": [
+          {
+            "parameters": {},
+            "wape_by_horizon": {
+              "1": 0.7118618268592143,
+              "4": 0.2588531500332821
+            }
+          }
+        ],
+        "selected": {}
+      }
+    },
+    "finished_demand": {
+      "ETS": {
+        "candidates": [
+          {
+            "parameters": {
+              "ets_trend": false
+            },
+            "wape_by_horizon": {
+              "1": 0.15492796039179155,
+              "4": 0.11254536836754694
+            }
+          },
+          {
+            "parameters": {
+              "ets_trend": true
+            },
+            "wape_by_horizon": {
+              "1": 0.15855444776637198,
+              "4": 0.12112404284016307
+            }
+          }
+        ],
+        "selected": {
+          "ets_trend": false
+        }
+      },
+      "Last observation": {
+        "candidates": [
+          {
+            "parameters": {},
+            "wape_by_horizon": {
+              "1": 0.1982741320489665,
+              "4": 0.16549331700846853
+            }
+          }
+        ],
+        "selected": {}
+      },
+      "Moving Average": {
+        "candidates": [
+          {
+            "parameters": {
+              "ma_window": 4
+            },
+            "wape_by_horizon": {
+              "1": 0.1591912502508529,
+              "4": 0.1242220181614121
+            }
+          },
+          {
+            "parameters": {
+              "ma_window": 8
+            },
+            "wape_by_horizon": {
+              "1": 0.1550521774031708,
+              "4": 0.10603509845934088
+            }
+          }
+        ],
+        "selected": {
+          "ma_window": 8
+        }
+      },
+      "XGBoost individual": {
+        "candidates": [
+          {
+            "parameters": {},
+            "wape_by_horizon": {
+              "1": 0.15687805089292914,
+              "4": 0.10327952411286126
+            }
+          }
+        ],
+        "selected": {}
+      },
+      "XGBoost pooled": {
+        "candidates": [
+          {
+            "parameters": {},
+            "wape_by_horizon": {
+              "1": 0.15150226879892592,
+              "4": 0.0970029879664325
+            }
+          }
+        ],
+        "selected": {}
+      }
+    },
+    "raw_consumption": {
+      "ETS": {
+        "candidates": [
+          {
+            "parameters": {
+              "ets_trend": false
+            },
+            "wape_by_horizon": {
+              "1": 0.8957138562129641,
+              "4": 0.2760781218859541
+            }
+          },
+          {
+            "parameters": {
+              "ets_trend": true
+            },
+            "wape_by_horizon": {
+              "1": 0.9048344027202758,
+              "4": 0.29853465006561775
+            }
+          }
+        ],
+        "selected": {
+          "ets_trend": false
+        }
+      },
+      "Last observation": {
+        "candidates": [
+          {
+            "parameters": {},
+            "wape_by_horizon": {
+              "1": 1.3109285028350763,
+              "4": 1.0915835545360701
+            }
+          }
+        ],
+        "selected": {}
+      },
+      "Moving Average": {
+        "candidates": [
+          {
+            "parameters": {
+              "ma_window": 4
+            },
+            "wape_by_horizon": {
+              "1": 1.0324406354633853,
+              "4": 0.4031903127308021
+            }
+          },
+          {
+            "parameters": {
+              "ma_window": 8
+            },
+            "wape_by_horizon": {
+              "1": 0.9700077344423943,
+              "4": 0.3157632494335016
+            }
+          }
+        ],
+        "selected": {
+          "ma_window": 8
+        }
+      },
+      "XGBoost individual": {
+        "candidates": [
+          {
+            "parameters": {},
+            "wape_by_horizon": {
+              "1": 0.8597615965472636,
+              "4": 0.3072401327760733
+            }
+          }
+        ],
+        "selected": {}
+      },
+      "XGBoost pooled": {
+        "candidates": [
+          {
+            "parameters": {},
+            "wape_by_horizon": {
+              "1": 0.8649754913781963,
+              "4": 0.2794662309811429
+            }
+          }
+        ],
+        "selected": {}
+      }
+    }
+  },
+  "simulation_seed": 704102,
+  "validation_wape_by_target": {
+    "actual_fulfillment": {
+      "ETS": {
+        "1": 0.7428506272613068,
+        "4": 0.24440933768163833
+      },
+      "Last observation": {
+        "1": 1.0908248378127896,
+        "4": 0.9102458018982721
+      },
+      "Moving Average": {
+        "1": 0.8021316033364226,
+        "4": 0.28337795083962036
+      },
+      "XGBoost individual": {
+        "1": 0.7491172557978082,
+        "4": 0.30831939205645165
+      },
+      "XGBoost pooled": {
+        "1": 0.7118618268592143,
+        "4": 0.2588531500332821
+      }
+    },
+    "finished_demand": {
+      "ETS": {
+        "1": 0.15492796039179155,
+        "4": 0.11254536836754694
+      },
+      "Last observation": {
+        "1": 0.1982741320489665,
+        "4": 0.16549331700846853
+      },
+      "Moving Average": {
+        "1": 0.1550521774031708,
+        "4": 0.10603509845934088
+      },
+      "XGBoost individual": {
+        "1": 0.15687805089292914,
+        "4": 0.10327952411286126
+      },
+      "XGBoost pooled": {
+        "1": 0.15150226879892592,
+        "4": 0.0970029879664325
+      }
+    },
+    "raw_consumption": {
+      "ETS": {
+        "1": 0.8957138562129641,
+        "4": 0.2760781218859541
+      },
+      "Last observation": {
+        "1": 1.3109285028350763,
+        "4": 1.0915835545360701
+      },
+      "Moving Average": {
+        "1": 0.9700077344423943,
+        "4": 0.3157632494335016
+      },
+      "XGBoost individual": {
+        "1": 0.8597615965472636,
+        "4": 0.3072401327760733
+      },
+      "XGBoost pooled": {
+        "1": 0.8649754913781963,
+        "4": 0.2794662309811429
+      }
+    }
+  },
+  "xgboost_parameters": {
+    "eta": 0.06,
+    "lambda": 4,
+    "max_bin": 64,
+    "max_depth": 2,
+    "min_child_weight": 5,
+    "nthread": 1,
+    "objective": "reg:squarederror",
+    "seed": 7041,
+    "tree_method": "hist",
+    "verbosity": 0
+  },
+  "xgboost_rounds": 40
+}

@@ -1,0 +1,101 @@
+.olist-workspace {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.olist-heading p,
+.olist-workspace .olist-note {
+  margin: 0;
+}
+
+.olist-nav {
+  flex-flow: row wrap;
+  gap: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-3);
+}
+
+.olist-nav button[aria-current="page"] {
+  font-weight: 600;
+}
+
+.olist-filters fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  min-width: 0;
+}
+
+.olist-filters label,
+.olist-filters :is(input, select) {
+  min-width: 0;
+}
+
+.olist-filters :is(input, select) {
+  width: 100%;
+  color: var(--ink);
+}
+
+.olist-filters #olist-seller-search {
+  margin-top: var(--space-2);
+}
+
+.olist-actions,
+.olist-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.olist-pagination {
+  justify-content: flex-end;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.olist-workspace .olist-secondary,
+.olist-workspace .notice button {
+  color: var(--accent);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.olist-workspace .olist-secondary[aria-disabled="true"] {
+  opacity: .55;
+  cursor: default;
+}
+
+.olist-workspace .metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+
+.olist-workspace .kpi-card strong {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+
+.olist-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 455px), 1fr));
+  gap: var(--space-4);
+}
+
+.olist-chart,
+.olist-workspace .panel > .table-wrap,
+.olist-workspace .panel > .notice {
+  margin-top: var(--space-3);
+}
+
+.olist-chart {
+  min-width: 0;
+}
+
+.olist-chart .recharts-tooltip-wrapper {
+  font-size: var(--text-sm);
+}
+
+.olist-workspace td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

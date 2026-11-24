@@ -1,0 +1,1 @@
+"""Independent Olist analytics pipeline."""

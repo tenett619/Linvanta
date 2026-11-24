@@ -1,0 +1,87 @@
+import {
+  Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart,
+  ResponsiveContainer, Tooltip, XAxis, YAxis,
+} from 'recharts';
+
+type Item = {label: string; value: number};
+const palette = ['var(--accent)', 'var(--chart-teal)', 'var(--chart-violet)', 'var(--chart-slate)'];
+const number = new Intl.NumberFormat('zh-CN');
+const axis = {fill: 'var(--muted)', fontSize: 11};
+const tooltip = {
+  contentStyle: {
+    border: '1px solid var(--line)', borderRadius: 'var(--radius-sm)',
+    background: 'var(--surface)', boxShadow: 'var(--shadow)', color: 'var(--ink)',
+  },
+};
+
+function SeriesLegend({items}: {items: {label: string; color: string; detail?: string}[]}) {
+  return <ul className="chart-legend">
+    {items.map(({label, color, detail}) => <li key={label}>
+      <span className="chart-dot" style={{background: color}} aria-hidden="true" />
+      <span>{label}</span>{detail && <strong>{detail}</strong>}
+    </li>)}
+  </ul>;
+}
+
+export function DistributionDonut({label, items, unit}: {label: string; items: Item[]; unit: string}) {
+  const total = items.reduce((sum, item) => sum + item.value, 0);
+  const colors = items.map((_, index) => palette[index % palette.length]);
+  const detail = (value: number) => {
+    const share = total ? value / total : 0;
+    return `${number.format(value)} ${unit} · ${(share * 100).toFixed(1)}%`;
+  };
+
+  return <div className="chart-block" role="group" aria-label={label}>
+    <div className="donut-plot">
+      <ResponsiveContainer width="100%" height={208}>
+        <PieChart>
+          <Pie data={items} nameKey="label" dataKey="value" innerRadius="59%" outerRadius="88%"
+            stroke="var(--surface)" isAnimationActive={false}>
+            {items.map((item, index) => <Cell key={item.label} fill={colors[index]} />)}
+          </Pie>
+          <Tooltip {...tooltip} formatter={value => detail(Number(value))} />
+        </PieChart>
+      </ResponsiveContainer>
+      <div className="donut-total"><strong>{number.format(total)}</strong><span>合计 · {unit}</span></div>
+    </div>
+    <SeriesLegend items={items.map((item, index) => ({...item, color: colors[index], detail: detail(item.value)}))} />
+  </div>;
+}
+
+export function ValueBars({label, items, formatValue}: {
+  label: string; items: Item[]; formatValue: (value: number) => string;
+}) {
+  return <div className="chart-block" role="group" aria-label={label}>
+    <ResponsiveContainer width="100%" height={Math.max(188, items.length * 48 + 48)}>
+      <BarChart data={items} layout="vertical" margin={{right: 16}}>
+        <CartesianGrid stroke="var(--line)" horizontal={false} />
+        <XAxis type="number" tick={axis} tickFormatter={formatValue} axisLine={false} tickLine={false} minTickGap={22} />
+        <YAxis type="category" dataKey="label" width={105} tick={axis} axisLine={false} tickLine={false} />
+        <Tooltip {...tooltip} cursor={{fill: 'var(--surface-muted)'}} formatter={value => formatValue(Number(value))} />
+        <Bar dataKey="value" name="未完成采购金额" fill="var(--accent)" radius={[0, 5, 5, 0]}
+          maxBarSize={22} isAnimationActive={false} />
+      </BarChart>
+    </ResponsiveContainer>
+  </div>;
+}
+
+export function TrendLines({label, data, series}: {
+  label: string; data: {date: string; values: Record<string, number>}[]; series: string[];
+}) {
+  const legend = series.map((sku, index) => ({label: sku, color: palette[index % palette.length]}));
+  return <div className="chart-block" role="group" aria-label={label}>
+    <ResponsiveContainer width="100%" height={256}>
+      <LineChart data={data} margin={{left: 0, right: 16, top: 8}}>
+        <CartesianGrid vertical={false} stroke="var(--line)" />
+        <XAxis dataKey="date" tickFormatter={date => date.slice(5)} tick={axis}
+          minTickGap={28} tickLine={false} axisLine={false} />
+        <YAxis width={36} allowDecimals={false} domain={[0, 'auto']} tick={axis} tickLine={false} axisLine={false} />
+        <Tooltip {...tooltip} formatter={value => `${number.format(Number(value))} 件`} />
+        {legend.map(({label: sku, color}) => <Line key={sku} name={sku}
+          dataKey={(point: typeof data[number]) => point.values[sku]} stroke={color}
+          strokeWidth={2} dot={false} activeDot={{r: 4}} isAnimationActive={false} />)}
+      </LineChart>
+    </ResponsiveContainer>
+    <SeriesLegend items={legend} />
+  </div>;
+}

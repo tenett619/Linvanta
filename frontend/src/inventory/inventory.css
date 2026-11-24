@@ -1,0 +1,57 @@
+.inventory-page {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.inventory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.inventory-heading h1 {
+  margin: 0;
+}
+
+.inventory-heading button {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.inventory-heading button[aria-disabled="true"] {
+  opacity: .55;
+  cursor: default;
+}
+
+.inventory-metadata {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+
+.inventory-metadata dt {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.inventory-metadata dd {
+  margin: var(--space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.inventory-page td {
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-page :is(th, td) {
+  padding-inline: var(--space-2);
+}
+
+.inventory-page th {
+  white-space: normal;
+  min-width: 4rem;
+}

@@ -1,0 +1,30 @@
+{
+  "dataset_id": "LNV-SYN-MFG-v1",
+  "classification": "SYNTHETIC",
+  "seed": 7041,
+  "company": "Linvanta Test Company",
+  "currency": "USD",
+  "start_week": "2024-11-18",
+  "weeks": 104,
+  "training_weeks": 78,
+  "purchase_orders": 240,
+  "open_purchase_orders": 12,
+  "split_purchase_orders": 24,
+  "family_baselines": [17, 25, 33],
+  "procurement_disruptions": [
+    {"supplier_index": 1, "start_week": 26, "weeks": 5, "extra_days": 10},
+    {"supplier_index": 3, "start_week": 63, "weeks": 4, "extra_days": 13},
+    {"supplier_index": 5, "start_week": 85, "weeks": 5, "extra_days": 9}
+  ],
+  "production_disruptions": [
+    {"family_index": 1, "start_week": 45, "weeks": 3, "extra_days": 8},
+    {"family_index": 2, "start_week": 90, "weeks": 2, "extra_days": 6}
+  ],
+  "policy": {
+    "demand_lookback_weeks": 8,
+    "raw_opening_coverage_weeks": 3.2,
+    "finished_opening_coverage_weeks": 1.4,
+    "purchase_cycle_coverage_weeks": 4.45,
+    "production_target_coverage_weeks": 2.5
+  }
+}
