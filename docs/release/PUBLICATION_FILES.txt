@@ -120,6 +120,7 @@ frontend/src/procurement/view.ts
 frontend/src/style.css
 frontend/src/tokens.css
 frontend/src/ui.tsx
+frontend/tests/demo-overview.browser.mjs
 frontend/tests/mrp-scenarios.test.mjs
 frontend/tests/mrp-strategy.test.mjs
 frontend/tests/optimization.test.mjs
@@ -183,6 +184,7 @@ sc_platform/mrp/scenarios.py
 sc_platform/mvp/__init__.py
 sc_platform/mvp/api.py
 sc_platform/mvp/database.py
+sc_platform/mvp/demo_fixtures.py
 sc_platform/mvp/models.py
 sc_platform/mvp/repository.py
 sc_platform/mvp/service.py

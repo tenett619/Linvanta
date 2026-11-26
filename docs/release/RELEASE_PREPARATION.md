@@ -1,5 +1,17 @@
 # Linvanta v1.0 — Clean public release preparation
 
+## Demo Dashboard v2 update
+
+The current publication manifest lists **220 files**. The two additions are the
+versioned Demo fixture generator and the optional Demo browser acceptance test.
+The Dashboard screenshot was recaptured from the running v2 application with
+all seven SKU series selected. Demo data remains synthetic and separate from
+the frozen manufacturing benchmarks. SQLite databases and timestamped backups
+are excluded.
+
+The remaining sections record the initial v1.0 publication preparation and
+its historical file counts and Git state.
+
 Prepared 2026-11-23. This is a standalone release tree, copied from the reviewed
 allowlist into a separate directory. No original development history is included.
 

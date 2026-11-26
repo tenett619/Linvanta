@@ -183,12 +183,12 @@ def test_empty_success_and_demo_are_separate(configured, tmp_path, monkeypatch):
         policies = api.get("/api/inventory/reorder-policies").json()
         assert policies["snapshot_id"] == snapshot and policies["items"] == []
         assert api.get("/api/integrations/erpnext/inventory/status").json()["state"] == "success"
-        assert api.get("/api/overview").json()["metrics"]["inventory_units"] == 295
+        assert api.get("/api/overview").json()["metrics"]["inventory_units"] == 1177
         monkeypatch.setenv("LINVANTA_INVENTORY_SOURCE", "demo")
         demo = api.get("/api/inventory/balances").json()
-        assert demo["source"] == "demo" and demo["total"] == 4
+        assert demo["source"] == "demo" and demo["total"] == 14
         assert demo["items"][0]["actual_qty"] is None
-        assert demo["items"][0]["available_qty"] == "90"
+        assert demo["items"][0]["available_qty"] == "95"
         policy = api.get("/api/inventory/reorder-policies").json()
         assert policy["snapshot_id"] == demo["snapshot_id"]
         assert policy["items"][0]["safety_stock_scope"] == "warehouse"
@@ -207,4 +207,4 @@ def test_demo_database_cannot_be_used_for_sync(configured, tmp_path, monkeypatch
         assert api.get("/api/inventory/balances").json()["detail"]["code"] == "storage_configuration"
         with pytest.raises(IntegrationError, match="storage_configuration"):
             synchronize(SnapshotStore(demo), upstream(), COMPANY)
-        assert api.get("/api/overview").json()["metrics"]["inventory_units"] == 295
+        assert api.get("/api/overview").json()["metrics"]["inventory_units"] == 1177

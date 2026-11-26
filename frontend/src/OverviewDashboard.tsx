@@ -31,7 +31,7 @@ export function OverviewDashboard({data}: {data: Overview}) {
       <p>查看模拟场景中的供应、库存与运输状态。</p>
     </div>
     <OperationalKpiStrip values={data.metrics} />
-    <DemandTrend history={data.demand_history ?? []} />
+    <DemandTrend history={data.demand_history ?? []} inventory={data.inventory} />
     <div className="overview-grid">
       <InventoryDistribution inventory={data.inventory} />
       <div className="overview-stack">
@@ -40,7 +40,7 @@ export function OverviewDashboard({data}: {data: Overview}) {
       </div>
     </div>
     <FollowUpQueue risks={data.risks} />
-    <InboundEtaExceptions orders={openOrders} date={data.date} />
+    <InboundEtaExceptions orders={openOrders} />
     <OpenPurchaseOrders orders={openOrders} />
   </div>;
 }

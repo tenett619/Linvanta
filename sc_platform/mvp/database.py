@@ -1,13 +1,19 @@
 import logging
+import sqlite3
+from contextlib import closing
+from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import mkstemp
+from os import close
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect
 from sqlalchemy.orm import Session
 
-from .models import Base, Demand, Inventory, Product, PurchaseOrder, Shipment, Supplier
+from .demo_fixtures import DEMO_DATE, seed
+from .models import Base
 
-DEMO_DATE = "2026-11-01"
 DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "simulation.sqlite3"
+FIXTURE_VERSION = 2
 logger = logging.getLogger(__name__)
 
 
@@ -22,47 +28,88 @@ def open_database(path: Path):
     return engine
 
 
+def _version(connection):
+    return connection.exec_driver_sql("PRAGMA user_version").scalar_one()
+
+
+def _load_fixtures(connection):
+    with Session(bind=connection) as session:
+        seed(session)
+        session.flush()
+    connection.exec_driver_sql(f"PRAGMA user_version = {FIXTURE_VERSION}")
+
+
 def migrate(engine):
     with engine.begin() as connection:
         connection.exec_driver_sql("BEGIN IMMEDIATE")
-        version = connection.exec_driver_sql("PRAGMA user_version").scalar_one()
-        if version == 1:
+        version = _version(connection)
+        if version in (1, FIXTURE_VERSION):
+            if version == 1:
+                logger.info("Keeping Demo fixtures v1. Stop Linvanta and run python -m sc_platform.mvp.database --refresh to upgrade.")
             return
-        if version != 0:
-            raise RuntimeError(f"Unsupported database schema version {version}")
+        if version != 0 or inspect(connection).get_table_names():
+            raise RuntimeError(f"Refusing to initialize an unrecognized Demo database (version {version})")
         Base.metadata.create_all(connection)
-        with Session(bind=connection) as session:
-            seed(session)
-            session.flush()
-        connection.exec_driver_sql("PRAGMA user_version = 1")
-        logger.info("Initialized simulated supply chain database")
+        _load_fixtures(connection)
+        logger.info("Initialized Demo fixtures v%s", FIXTURE_VERSION)
 
 
-def seed(session):
-    session.add_all([
-        Supplier(id=1, name="Rhein Motion", location="德国 · 汉堡", lead_days=12),
-        Supplier(id=2, name="Kansai Components", location="日本 · 大阪", lead_days=8),
-        Supplier(id=3, name="Penang Circuits", location="马来西亚 · 槟城", lead_days=6),
-        Product(sku="MTR-01", name="伺服电机", category="动力"),
-        Product(sku="PCB-02", name="控制板", category="电子"),
-        Product(sku="BRG-03", name="轴承", category="机械"),
-    ])
-    session.flush()
-    session.add_all([
-        Inventory(sku="MTR-01", warehouse="上海", available=30, safety_stock=25, reorder_level=45),
-        Inventory(sku="MTR-01", warehouse="苏州", available=15, safety_stock=20, reorder_level=30),
-        Inventory(sku="PCB-02", warehouse="上海", available=160, safety_stock=35, reorder_level=75),
-        Inventory(sku="BRG-03", warehouse="苏州", available=90, safety_stock=25, reorder_level=50),
-        PurchaseOrder(id=1001, supplier_id=1, sku="MTR-01", quantity=100, unit_cost_cents=12000, due_day=4),
-        PurchaseOrder(id=1002, supplier_id=3, sku="PCB-02", quantity=220, unit_cost_cents=4500, due_day=-1),
-        PurchaseOrder(id=1003, supplier_id=2, sku="BRG-03", quantity=150, unit_cost_cents=2800, due_day=10),
-        PurchaseOrder(id=1004, supplier_id=1, sku="MTR-01", quantity=80, unit_cost_cents=12000, due_day=-11, received_day=-8),
-        PurchaseOrder(id=1005, supplier_id=2, sku="BRG-03", quantity=120, unit_cost_cents=2800, due_day=-8, received_day=-9),
-    ])
-    for sku, daily_units in [("MTR-01", 10), ("PCB-02", 18), ("BRG-03", 12)]:
-        session.add_all(Demand(sku=sku, day=day, units=daily_units + day % 5 - 2) for day in range(-30, 0))
-    session.flush()
-    session.add_all([
-        Shipment(id=1, order_id=1001, origin="汉堡", expected_day=4),
-        Shipment(id=2, order_id=1002, origin="槟城", expected_day=3),
-    ])
+def refresh_demo(path: Path) -> Path | None:
+    """Upgrade known v1 fixtures with a consistent SQLite backup and atomic writes."""
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("Refresh requires an existing regular Demo database")
+    engine = open_database(path)
+    try:
+        with engine.begin() as connection:
+            connection.exec_driver_sql("BEGIN IMMEDIATE")
+            version = _version(connection)
+            schema = inspect(connection)
+            if version not in (1, FIXTURE_VERSION) or set(schema.get_table_names()) != set(Base.metadata.tables):
+                raise ValueError("Not a recognized Demo fixture database")
+            for table in Base.metadata.tables.values():
+                if {col["name"] for col in schema.get_columns(table.name)} != set(table.columns.keys()):
+                    raise ValueError(f"Unexpected Demo table layout: {table.name}")
+            if version == FIXTURE_VERSION:
+                return None
+            if connection.exec_driver_sql("SELECT name FROM sqlite_schema WHERE type IN ('view', 'trigger')").first():
+                raise ValueError("Refusing to replace Demo fixtures with unexpected views or triggers")
+
+            timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            fd, name = mkstemp(prefix=f"{path.name}.backup-{timestamp}-", dir=path.parent)
+            close(fd)
+            backup = Path(name)
+            try:
+                # The write lock prevents concurrent changes; the second connection reads
+                # the last committed state, including data in SQLite's WAL if present.
+                with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as source, \
+                        closing(sqlite3.connect(backup)) as destination:
+                    source.backup(destination)
+                    if destination.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+                        raise RuntimeError("Demo backup failed SQLite integrity check")
+            except Exception:
+                backup.unlink(missing_ok=True)
+                raise
+
+            for table in reversed(Base.metadata.sorted_tables):
+                connection.execute(table.delete())
+            _load_fixtures(connection)
+        return backup
+    finally:
+        engine.dispose()
+
+
+def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Back up and upgrade the standalone Demo fixture database")
+    parser.add_argument("--refresh", action="store_true", required=True)
+    parser.parse_args()
+    try:
+        backup = refresh_demo(DEFAULT_PATH)
+    except (ValueError, sqlite3.Error) as error:
+        parser.exit(1, f"{error}\n")
+    print(f"Demo fixtures upgraded. Backup: {backup}" if backup else "Demo fixtures already current.")
+
+
+if __name__ == "__main__":
+    main()

@@ -18,7 +18,7 @@ from ..procurement_intelligence.routes import router as procurement_intelligence
 from ..inventory_optimization.routes import router as optimization_router
 from .database import DEFAULT_PATH, DEMO_DATE, migrate, open_database
 from .repository import load_snapshot
-from .service import calendar_day, overview, simulate
+from .service import calendar_day, historical_demand, overview, simulate
 
 
 class ScenarioRequest(BaseModel):
@@ -43,7 +43,7 @@ def create_app(database_path: Path = DEFAULT_PATH):
 
     def demo_lineage(snapshot):
         start, end = coverage(date.fromisoformat(calendar_day(row.day))
-                              for row in snapshot["demand_history"] if -30 <= row.day < 0)
+                              for row in historical_demand(snapshot))
         return DataLineage(
             domain="demo", source="Demo fixtures", dataset=database_path.name,
             classification="SYNTHETIC", freshness="fixture", as_of=DEMO_DATE,

@@ -8,11 +8,27 @@ def calendar_day(offset):
     return (date.fromisoformat(DEMO_DATE) + timedelta(days=offset)).isoformat()
 
 
+def historical_demand(snapshot):
+    return [row for row in snapshot["demand_history"] if row.day < 0]
+
+
 def overview(snapshot):
     products = {row.sku: row for row in snapshot["products"]}
     names = {row.id: row.name for row in snapshot["suppliers"]}
     orders = snapshot["purchase_orders"]
     shipments = {row.order_id: row for row in snapshot["shipments"]}
+    eta_exceptions = {}
+    for order in orders:
+        if order.received_day is not None or order.id not in shipments:
+            continue
+        eta = shipments[order.id].expected_day
+        reasons = []
+        if eta > order.due_day:
+            reasons.append("晚于承诺交期")
+        if eta < 0:
+            reasons.append("预计到达日已过")
+        if reasons:
+            eta_exceptions[order.id] = reasons
     inventory = [
         dict(sku=row.sku, product=products[row.sku].name, category=products[row.sku].category,
              warehouse=row.warehouse, available=row.available, safety_stock=row.safety_stock,
@@ -26,9 +42,16 @@ def overview(snapshot):
         supplied = [order for order in orders if order.supplier_id == row.id]
         received = [order for order in supplied if order.received_day is not None]
         late_open = sum(order.received_day is None and order.due_day < 0 for order in supplied)
+        # Per SKU prefer the last actual receipt; if none exists, use the next
+        # outstanding PO's booked price. Receipt chronology is independent of PO IDs.
+        price_orders = sorted(supplied, key=lambda order: (
+            order.received_day is not None,
+            order.received_day if order.received_day is not None else -abs(order.due_day),
+            order.id,
+        ))
         suppliers.append(dict(
             id=row.id, name=row.name, location=row.location, lead_days=row.lead_days,
-            prices={order.sku: order.unit_cost_cents / 100 for order in supplied},
+            prices={order.sku: order.unit_cost_cents / 100 for order in price_orders},
             received_count=len(received),
             on_time_count=sum(order.received_day <= order.due_day for order in received),
             overdue_open=late_open,
@@ -36,7 +59,9 @@ def overview(snapshot):
     purchases = [
         dict(id=row.id, supplier=names[row.supplier_id], sku=row.sku, quantity=row.quantity,
              unit_price=row.unit_cost_cents / 100, due=calendar_day(row.due_day),
-             eta=calendar_day(shipments[row.id].expected_day) if row.id in shipments else None,
+             eta=calendar_day(shipments[row.id].expected_day)
+             if row.received_day is None and row.id in shipments else None,
+             eta_exceptions=eta_exceptions.get(row.id, []),
              status="已收货" if row.received_day is not None else
              "逾期" if row.due_day < 0 else "待收货")
         for row in orders
@@ -44,25 +69,27 @@ def overview(snapshot):
     in_transit = [row for row in orders if row.received_day is None and row.id in shipments]
     risks = [f'{row["warehouse"]} · {row["sku"]} · {row["warning"]}'
              for row in inventory if row["warning"] != "正常"]
-    risks.extend(f'采购单 #{row["id"]} 已逾期' for row in purchases if row["status"] == "逾期")
+    for row in purchases:
+        reasons = (["采购单已逾期"] if row["status"] == "逾期" else []) + row["eta_exceptions"]
+        if reasons:
+            risks.append(f'采购单 #{row["id"]} · ' + ' · '.join(reasons))
     demand_history = [
         dict(sku=row.sku, date=calendar_day(row.day), units=row.units)
-        for row in snapshot["demand_history"] if -30 <= row.day < 0
+        for row in historical_demand(snapshot)
     ]
     return dict(
         demand_history=demand_history,
         date=DEMO_DATE, suppliers=suppliers, inventory=inventory, purchases=purchases, risks=risks,
         metrics=dict(suppliers=len(suppliers), open_orders=sum(row.received_day is None for row in orders),
                      inventory_units=sum(row["available"] for row in inventory), in_transit=len(in_transit),
-                     delayed_shipments=sum(shipments[row.id].expected_day > row.due_day or
-                                           shipments[row.id].expected_day < 0 for row in in_transit),
+                     delayed_shipments=len(eta_exceptions),
                      risks=len(risks)),
     )
 
 
 def simulate(snapshot, sku, event, magnitude, target_id=None, horizon=14):
     inventory = sum(row.available for row in snapshot["inventory"] if row.sku == sku)
-    history = [row.units for row in snapshot["demand_history"] if row.sku == sku]
+    history = [row.units for row in historical_demand(snapshot) if row.sku == sku and row.day >= -30]
     if not history:
         raise ValueError("该 SKU 没有需求历史")
     demand = sum(history) / len(history)

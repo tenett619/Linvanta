@@ -73,3 +73,17 @@ li + li { margin-top: var(--space-2); }
 .provenance p { margin: var(--space-1) 0 0; }
 .provenance summary { cursor: pointer; }
 .provenance summary + div { margin-top: var(--space-3); }
+
+/* Standalone Demo demand chart controls. */
+.demo-demand-controls { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.demo-demand-controls > label { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.demo-demand-controls fieldset {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+}
+.demo-demand-controls fieldset label { display: inline-flex; align-items: center; gap: var(--space-2); }

@@ -26,8 +26,17 @@ Start with **Demo → 总览** for the offline dashboard, then **Manufacturing M
 and **Inventory Optimization**. MRP contains the **Inventory Policy Integration**
 checkbox, **Scenario Analysis** panel and expandable **Procurement Intelligence**
 section. Demand forecasting is an offline pipeline with frozen outputs, not an
-interactive training page. The small Demo dashboard uses separate illustrative
-fixtures; its repeating demand chart is explicitly labeled simulated history.
+interactive training page. The standalone **Demo v2** dashboard uses a separate
+synthetic operations snapshot with **112 days** of daily demand, **seven
+industrial component SKUs** and **784 SKU-day observations**. A fixed seed makes
+the series reproducible. Workdays, weekends, SKU-specific trends, random
+variation, short slowdowns and occasional demand spikes shape the simulated
+history. View the full date range or the latest 30 days and select individual
+SKUs. Dashboard KPIs are derived from the fixture records.
+
+These Demo records are separate from the 28,010-row manufacturing dataset and
+its frozen forecasting and replenishment evaluations. Neither dataset measures
+live ERPNext operations, actual enterprise performance or realized savings.
 
 ## Architecture
 
@@ -123,6 +132,30 @@ requires an already prepared Demo store. Core dependencies do not include DuckDB
 model training or Streamlit. The Vite dev server has no built-in API proxy, so the
 production-build-plus-FastAPI command is the complete demo path.
 
+### Refresh the standalone Demo fixtures
+
+Fresh installs seed version 2 automatically. Startup leaves an existing version 1
+Demo database unchanged. To adopt the new synthetic history, stop Linvanta processes
+using the Demo database, then run from the repository root:
+
+```sh
+.venv/bin/python -B -m sc_platform.mvp.database --refresh
+```
+
+The command targets only `data/simulation.sqlite3`. It checks the fixture schema,
+takes a timestamped SQLite backup alongside the database, validates the backup,
+then replaces the fixture records in one transaction. A failed update rolls back
+and retains the valid backup. A second run on version 2 is a no-op. Restart
+Linvanta to use the new data. The backup can contain any local edits to the
+previous Demo and should remain local. To restore it, stop Linvanta and use the
+SQLite backup API with the printed backup path as the source and
+`data/simulation.sqlite3` as the destination.
+
+Demo inventory thresholds are warehouse operating buffers. Supplier lead times
+are indicative procurement lead times. ETA exceptions and overdue orders share
+one follow-up entry per PO. Scenario simulations still use a trailing 30-day
+average and aggregate each SKU across warehouses.
+
 ### Five-minute manufacturing walkthrough
 
 1. Review **Demo → 总览** and its SYNTHETIC source label.
@@ -142,8 +175,8 @@ production-build-plus-FastAPI command is the complete demo path.
 
 ## Screenshots
 
-Existing acceptance captures use synthetic fixtures only; captions preserve their
-original context. No ERPNext error pages or credentials are shown.
+The Dashboard image shows Demo v2 with all seven demand series selected. The
+manufacturing images preserve their original synthetic acceptance context.
 
 | View | Screenshot |
 | --- | --- |
@@ -153,7 +186,7 @@ original context. No ERPNext error pages or credentials are shown.
 | Scenario assumptions and comparison | [Scenario Analysis](docs/images/scenario-analysis.png) |
 | Historical sourcing evidence and indicative allocation | [Procurement Intelligence](docs/images/procurement-intelligence.png) |
 
-![Offline synthetic Demo Dashboard](docs/images/dashboard.png)
+![Demo v2 dashboard showing synthetic demand history for seven SKUs](docs/images/dashboard.png)
 
 The scenario image includes an availability/assumptions disclosure, not an
 application error. Procurement images intentionally retain UNVERIFIED/UNAVAILABLE
