@@ -18,6 +18,7 @@ and Node.js runtime and runs without ERPNext, Docker or an AI service.
 | Inventory Optimization | Inspect safety stock, reorder points, target stock and inventory classifications under explicit service-level assumptions. | Standalone |
 | MRP Strategy Integration and Scenario Analysis | Apply inventory policies to MRP and compare demand changes, service levels and delayed confirmed orders. | Standalone previews |
 | Procurement Intelligence | Compare historical price and lead-time evidence and inspect indicative sourcing allocations. | Standalone previews |
+| RFQ and Quotation Comparison | Create local RFQs, compare current offers, record an award rationale and export Excel. | Standalone, with dedicated SQLite |
 | ERPNext Analytics, Inventory Snapshot, Olist Analytics and AI Analyst | Optional interfaces for separate datasets or a configured inference service. | Data and services supplied separately |
 | Business execution | Planned orders and sourcing allocations are advisory. Order placement, ERP updates and automatic replenishment are outside the implemented workflow. | Outside demo scope |
 
@@ -44,6 +45,26 @@ file is required. Start with **Demo → Dashboard**, then follow the [five-minut
 walkthrough](docs/PORTFOLIO_DEMO.md). Use a fresh directory to keep demonstration
 startup separate from any existing databases.
 
+## Compare automotive supplier quotations
+
+In **Manufacturing MRP → Procurement Intelligence**, open **RFQ Management &
+Quotation Comparison** and select **Load synthetic automotive RFQ**. For 100
+Rev B mounting brackets, Supplier A quotes USD 8.50 per part and requires a
+150-piece purchase (USD 1,275). Supplier B quotes USD 9.00 per part and offers
+exactly 100 (USD 900). Supplier C is excluded for a Rev A drawing. The
+comparison shows purchasing commitments under matching commercial terms.
+Freight, customs and final delivery remain unverified.
+
+Buyers can revise quotations, review the revision history, record a manual
+decision, and export the comparison to Excel. The workspace uses its own
+local RFQ SQLite file. Frozen manufacturing forecasts and historical
+synthetic procurement evidence remain separate from buyer-entered quotes.
+The RFQ interface and Excel export are English-only. Linvanta is a
+procurement decision-support prototype for local use with synthetic data.
+It lacks user authentication and tenant isolation. Production ERP
+execution is outside its scope.
+See the [RFQ walkthrough and comparison rules](docs/RFQ_PROCUREMENT.md).
+
 ## Verified evaluation evidence
 
 The manufacturing evaluation covers **28,010 synthetic rows in 27 CSVs** over
@@ -69,7 +90,7 @@ and dataset from the manufacturing results.
 
 - [Architecture and data boundaries](docs/PORTFOLIO_ARCHITECTURE.md)
 - [Planning and procurement workflow](docs/PORTFOLIO_WORKFLOW.md)
-- [Demo script and six screenshots](docs/PORTFOLIO_DEMO.md)
+- [Demo scripts and screenshots](docs/PORTFOLIO_DEMO.md)
 - [Model evaluation and research methodology](docs/PORTFOLIO_EVALUATION.md)
 - [Résumé summary](docs/PORTFOLIO_RESUME.md)
 

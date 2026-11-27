@@ -75,12 +75,19 @@ docs/PORTFOLIO_EVALUATION.md
 docs/PORTFOLIO_RESUME.md
 docs/PORTFOLIO_WORKFLOW.md
 docs/PRODUCT_FUNCTIONALITY_AUDIT.md
+docs/RFQ_PROCUREMENT.md
 docs/USER_GUIDE.md
 docs/images/dashboard-ru.png
 docs/images/dashboard.png
 docs/images/inventory-optimization.png
 docs/images/manufacturing-mrp.png
 docs/images/procurement-intelligence.png
+docs/images/rfq/01-rfq-creation.png
+docs/images/rfq/02-three-quotations.png
+docs/images/rfq/03-quotation-comparison.png
+docs/images/rfq/04-buyer-selection.png
+docs/images/rfq/05-saved-rfq-reopened.png
+docs/images/rfq/06-excel-rfq-summary.png
 docs/images/scenario-analysis.png
 docs/release/EXCLUDED_FILES.tsv
 docs/release/PORTFOLIO_CHANGED_FILES.tsv
@@ -128,6 +135,7 @@ frontend/src/overview-data.ts
 frontend/src/overview/charts.tsx
 frontend/src/overview/panels.tsx
 frontend/src/procurement/ProcurementIntelligence.tsx
+frontend/src/procurement/RfqComparison.tsx
 frontend/src/procurement/view.ts
 frontend/src/style.css
 frontend/src/tokens.css
@@ -138,6 +146,8 @@ frontend/tests/mrp-scenarios.test.mjs
 frontend/tests/mrp-strategy.test.mjs
 frontend/tests/optimization.test.mjs
 frontend/tests/procurement-intelligence.test.mjs
+frontend/tests/rfq.browser.mjs
+frontend/tests/rfq.test.mjs
 frontend/tsconfig.json
 requirements-core.txt
 requirements-dev.txt
@@ -235,6 +245,10 @@ sc_platform/procurement_intelligence/allocation.py
 sc_platform/procurement_intelligence/contracts.py
 sc_platform/procurement_intelligence/engine.py
 sc_platform/procurement_intelligence/inputs.py
+sc_platform/procurement_intelligence/rfq.py
+sc_platform/procurement_intelligence/rfq_excel.py
+sc_platform/procurement_intelligence/rfq_routes.py
+sc_platform/procurement_intelligence/rfq_store.py
 sc_platform/procurement_intelligence/routes.py
 sc_platform/procurement_intelligence/service.py
 tests/fixtures/agent_benchmark.json
@@ -255,3 +269,5 @@ tests/test_mrp_scenarios.py
 tests/test_mvp.py
 tests/test_olist_etl.py
 tests/test_procurement_intelligence.py
+tests/test_rfq.py
+tests/test_rfq_persistence.py

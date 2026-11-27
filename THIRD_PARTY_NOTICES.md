@@ -9,7 +9,7 @@ copyright holder does not own.
 ## Dependencies
 
 React, React DOM, Recharts and Vite declare MIT; TypeScript declares Apache-2.0.
-Python dependencies retain their respective upstream licenses. Package manifests,
+openpyxl (Excel export) declares MIT. Python dependencies retain their respective upstream licenses. Package manifests,
 the npm lockfile and requirements files identify the dependencies; installed
 packages, wheels and virtual environments are not distributed in this source
 release. Retain upstream copyright/license/NOTICE requirements when redistributing

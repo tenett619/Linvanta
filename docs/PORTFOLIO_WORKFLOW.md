@@ -31,3 +31,13 @@ flowchart TD
 
 The independent retail benchmark stops at forecast evaluation. It does not
 supply finished-goods demand to this manufacturing workflow. [Evaluation](PORTFOLIO_EVALUATION.md)
+
+## From a procurement suggestion to a buyer decision
+
+Review MRP purchase suggestions for timing and quantity, then create a local RFQ
+for the part you want to source. Compare quotations from suppliers within the
+same commercial group. Previous supplier performance can inform buyer judgment
+while the RFQ evaluates current quoted terms. Review overbuy and the purchasing
+commitment, confirm the drawing, then record the selected quotation and rationale.
+Mark the RFQ Awarded and Closed and export the Excel workbook for review.
+See the [synthetic automotive example](RFQ_PROCUREMENT.md).

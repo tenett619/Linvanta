@@ -3,6 +3,7 @@ from datetime import date
 from .contracts import PreviewRequest,AllocationRequest
 from .service import preview,allocate
 from .inputs import prepare
+from .rfq import Comparison, compare, demo
 
 router=APIRouter(prefix='/api/procurement',tags=['Historical manufacturing procurement intelligence'])
 
@@ -27,3 +28,16 @@ def identities(kind:str,planning_date:date=Query(...)):
     if planning_date.weekday()!=0:raise HTTPException(422,detail='Planning date must be a Monday')
     facts,source=invoke(lambda stamp:prepare(stamp),planning_date)
     return dict(source=source,items=[dict(id=r['id'],name=r['name']) for r in facts[kind]])
+
+
+@router.get('/rfq/demo', tags=['Synthetic RFQ comparison'])
+def rfq_demo():
+    return demo()
+
+
+@router.post('/rfq/compare', tags=['Synthetic RFQ comparison'])
+def rfq_compare(request: Comparison):
+    try:
+        return compare(request)
+    except ValueError as error:
+        raise HTTPException(422, detail=str(error)) from error

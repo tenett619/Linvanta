@@ -64,3 +64,23 @@ the data lineage, assumptions and reproducibility limits for both.”
 
 The captures show the release candidate running with the synthetic data.
 See the [workflow diagram](PORTFOLIO_WORKFLOW.md) for the handoff between views.
+
+## Automotive sourcing walkthrough
+
+Open **Manufacturing MRP → Procurement Intelligence → RFQ Management &
+Quotation Comparison**. Use **Load synthetic automotive RFQ** to reproduce the
+[example and its assumptions](RFQ_PROCUREMENT.md), or enter the case using **New
+RFQ** and **Add quotation**. Highlight A's 50-unit overbuy, B's lower initial
+purchasing commitment, and C's excluded drawing revision. Record B as the
+preferred supplier and explain why. Mark the record Awarded and Closed.
+Refresh the page, enable **Include closed and archived RFQs**, reopen it,
+and download **Export to Excel**.
+
+| Step | Evidence |
+| --- | --- |
+| Enter the requirement | [RFQ creation form](images/rfq/01-rfq-creation.png) |
+| Enter all three offers | [Supplier quotations](images/rfq/02-three-quotations.png) |
+| Compare the compatible offers | [Quotation comparison](images/rfq/03-quotation-comparison.png) |
+| Save the decision | [Buyer selection and rationale](images/rfq/04-buyer-selection.png) |
+| Reopen the closed record | [Persisted RFQ after backend restart](images/rfq/05-saved-rfq-reopened.png) |
+| Open the downloaded workbook | [Excel RFQ Summary](images/rfq/06-excel-rfq-summary.png) |

@@ -1,5 +1,6 @@
 import {useState,type FormEvent} from 'react';
 import {Alert,Table,KpiCard} from '../ui';
+import {RfqComparison} from './RfqComparison';
 import {comparisons,historicalRows,type Intelligence,type Allocation} from './view';
 const n=(v:string|number|null|undefined)=>v==null?'Unavailable':Number(v).toLocaleString('en-US',{maximumFractionDigits:6});
 const pct=(v:string|null)=>v==null?'Unavailable':n(Number(v)*100)+'%';
@@ -17,6 +18,7 @@ export function ProcurementIntelligence({planning}:{planning:Record<string,unkno
  }
  return <details className="panel"><summary>Procurement Intelligence · supplier evaluation and MRP sourcing</summary>
   <h2>Procurement Intelligence</h2>
+  <RfqComparison/>
   <Alert tone="neutral">HISTORICAL / SYNTHETIC · Uses this page’s planning date and unchanged MRP recommendations.
    Historical sourcing is not formal approval. Prices are historical transactions, not current quotations.</Alert>
   <p>Operational spend and supplier dashboards remain in ERPNext Procurement / Suppliers. This section evaluates sourcing decisions for the independent manufacturing cohort.</p>

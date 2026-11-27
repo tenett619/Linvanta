@@ -1,12 +1,14 @@
 # Portfolio candidate verification
 
-The published baseline is Demo v2 at `59a8598bdeb54ddaa71c5645efcc9ee6c56f3dae`.
+## Historical check for the multilingual Demo and UCI release
+
+The baseline for that check was Demo v2 at `59a8598bdeb54ddaa71c5645efcc9ee6c56f3dae`.
 Application checks used an isolated copy, a newly initialized Demo database
 and existing local dependencies. The working copy and matching lockfile were
 used for the TypeScript and browser checks. A new clean-machine dependency
 installation was outside this verification.
 
-## Checks
+### Historical checks
 
 | Check | Evidence |
 | --- | --- |
@@ -27,7 +29,7 @@ Hash verification matched 122 protected source files across the development,
 release and research locations. The development checkout status and HEAD matched
 the initial audit.
 
-## Reference MRP calculation
+### Historical reference MRP calculation
 
 Four weeks from 2026-05-18, pooled XGBoost, all finished products, overdue
 open Work Order completion assumed, with a 95% service target for integration.
@@ -38,7 +40,7 @@ open Work Order completion assumed, with a 95% service target for integration.
 | Baseline suggested purchases | 27.373 Kg, 332.069 Meter, 1,758 Nos |
 | Integrated suggested purchases | 216.479 Kg, 1,391.582 Meter, 5,568 Nos |
 
-## Remaining scope
+### Scope of the historical check
 
 ERPNext snapshots, Olist data and external model inference remain optional and
 were outside this test. Localization covers the standalone Demo. Manufacturing
@@ -47,7 +49,39 @@ program remains unresolved. The UCI benchmark can be rerun independently after
 downloading the official workbook. See the
 [evaluation guide](../PORTFOLIO_EVALUATION.md).
 
-The [publication allowlist](PUBLICATION_FILES.txt) names every candidate file.
-The [change list](PORTFOLIO_CHANGED_FILES.tsv) compares it with the published
-baseline. This candidate is prepared locally and awaits approval for staging,
-commit and push.
+## RFQ portfolio candidate
+
+The RFQ candidate was prepared from the public baseline
+`1dd9d8599a8031b738fb39b27aebbc5cdd4db9b8`. The development reference was
+`fc220c7ab13e12270fecf0877f9ab4f6e820dcaf` with RFQ work in its working tree.
+Both branches were `main`. The public working tree started clean. The
+development tree was read only.
+
+The candidate adds four RFQ Python modules (comparison, storage, routes and
+Excel), the React workspace, and four test files. Additive changes in the
+application factory, procurement router and Procurement Intelligence component
+connect the module. The only new runtime package declaration is openpyxl in
+the core requirements. The preloaded persistent case was adapted to the
+accepted automotive requirements. The existing stateless preview sample and
+comparison contract were preserved. See the
+[complete change inventory](PORTFOLIO_CHANGED_FILES.tsv) and the
+[publication manifest](PUBLICATION_FILES.txt).
+
+| Check | RFQ candidate result |
+| --- | --- |
+| Python regression suite | 275 passed, 12 skipped, one existing Starlette test client deprecation warning |
+| Backend skips | 11 require local ERPNext lab or analytics snapshots. One manufacturing evaluation test module requires statsmodels. |
+| Frontend regression suite | 19 passed |
+| TypeScript and production bundle | Passed. Vite warns that the main JavaScript chunk exceeds 500 kB. |
+| Browser RFQ workflow | Created and edited RFQs and quotes, verified revision history and marked decision for review, recorded a rationale, awarded, closed, reopened after both browser refresh and backend restart, and loaded the exact built-in case. Both the synchronized browser regression and the expanded portfolio acceptance passed with zero JavaScript exceptions or transport failures. |
+| Browser comparison policy | 12 checks covered currency and commercial-term separation, expired and unconfirmed offers, MOQ overbuy, missing data, late lead time and invalid payloads. |
+| Existing MRP and sourcing | Browser preview returned 591 planned units. Existing historical price analysis, supplier scorecard and procurement allocation rendered after the sourcing preview returned HTTP 200. |
+| Responsive layout | Document widths of 375, 768 and 1,800 px matched all three viewports. The comparison table scrolled in its own container and export was accessible on mobile. |
+| XLSX | Downloaded from FastAPI and reopened. Verified four sheets, the closed record and rationale, three active and two superseded quote rows, unit and date formatting, and literal strings for untrusted text. |
+| Publication safety | The manifest enumerates exactly the candidate files. Databases, downloaded workbook, caches, private data, credentials and raw datasets are outside the manifest. The manifest contains 273 files (16 added, 12 modified, zero deleted). All 104 local Markdown and image references passed. The development working tree and the protected data hashes remained unchanged. |
+
+Verification ran against a temporary copy of the public candidate, with the
+production build served by FastAPI and throwaway SQLite databases. ERPNext,
+Olist data, external inference and actual supplier transactions were outside
+this check. The [six current RFQ screenshots](../PORTFOLIO_DEMO.md#automotive-sourcing-walkthrough)
+were captured from that run and its exported workbook.

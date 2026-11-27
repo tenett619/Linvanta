@@ -14,6 +14,7 @@ from ..inventory.routes import inventory_router
 from ..lineage import DataLineage, coverage
 from ..olist.routes import olist_router
 from ..mrp.routes import router as mrp_router
+from ..procurement_intelligence.rfq_routes import rfq_router
 from ..procurement_intelligence.routes import router as procurement_intelligence_router
 from ..inventory_optimization.routes import router as optimization_router
 from .database import DEFAULT_PATH, DEMO_DATE, migrate, open_database
@@ -76,6 +77,7 @@ def create_app(database_path: Path = DEFAULT_PATH):
     app.include_router(assistant_router(database_path))
     app.include_router(mrp_router)
     app.include_router(procurement_intelligence_router)
+    app.include_router(rfq_router(database_path.with_name("rfq.sqlite3")))
     app.include_router(optimization_router)
 
     dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
