@@ -14,17 +14,17 @@ const browser = await chromium.launch({executablePath: chrome, headless: true, a
 
 const words = {
   en: {overview: 'Operations Overview', chart: 'Simulated demand by SKU', metrics: 'Key operational metrics',
-    total: 'Available inventory units', dateRange: 'Date range', day: 'units/day', empty: 'Select a SKU to display.',
+    total: 'Available inventory units', dateRange: 'Date range', day: 'units/day', week: 'Units per week', empty: 'Select a SKU to display.',
     supplier: 'Suppliers', supplierTitle: 'Supplier Analytics', procurement: 'Procurement', orderStatus: 'Overdue',
     scenario: 'Scenario Analysis', run: 'Run simulation', results: 'Simulation results',
     disclosure: 'SYNTHETIC', noDemand: 'No simulated demand history.'},
   'zh-CN': {overview: '运营总览', chart: '各 SKU 模拟历史需求', metrics: '关键运营指标',
-    total: '库存总件数', dateRange: '日期范围', day: '件／日', empty: '请选择要显示的 SKU。',
+    total: '库存总件数', dateRange: '日期范围', day: '件／日', week: '件／周', empty: '请选择要显示的 SKU。',
     supplier: '供应商', supplierTitle: '供应商分析', procurement: '采购', orderStatus: '逾期',
     scenario: '情景模拟', run: '运行模拟', results: '天模拟结果',
     disclosure: '合成数据', noDemand: '当前没有模拟历史需求记录。'},
   ru: {overview: 'Обзор операций', chart: 'Смоделированный спрос по SKU', metrics: 'Ключевые операционные показатели',
-    total: 'Доступный запас, шт.', dateRange: 'Период', day: 'шт./день', empty: 'Выберите SKU для отображения.',
+    total: 'Доступный запас, шт.', dateRange: 'Период', day: 'шт./день', week: 'шт. в неделю', empty: 'Выберите SKU для отображения.',
     supplier: 'Поставщики', supplierTitle: 'Аналитика поставщиков', procurement: 'Закупки', orderStatus: 'Просрочен',
     scenario: 'Анализ сценариев', run: 'Запустить моделирование', results: 'Результаты моделирования',
     disclosure: 'СИНТЕТИЧЕСКИЕ ДАННЫЕ', noDemand: 'Нет истории смоделированного спроса.'},
@@ -78,13 +78,20 @@ try {
     const lines = chart.locator('path.recharts-line-curve');
     await lines.first().waitFor();
     assert.equal(await lines.count(), 3);
-    const dateControl = p.locator('.demo-demand-controls select');
+    const cadence = p.locator('.demo-demand-options select').filter({has: p.locator('option[value="weekly"]')});
+    const dateControl = p.locator('.demo-demand-options select').filter({has: p.locator('option[value="30"]')});
+    assert.equal(await cadence.inputValue(), 'weekly');
     await dateControl.selectOption('30');
     const dates = new Intl.DateTimeFormat(code, {dateStyle: 'medium', timeZone: 'UTC'});
     const range = dates.formatRange(new Date('2026-10-02'), new Date('2026-10-31'));
     await p.getByText(range, {exact: false}).first().waitFor();
     await chart.locator('svg.recharts-surface').first().hover({position: {x: 275, y: 80}});
+    await chart.locator('.recharts-tooltip-wrapper').getByText(w.week, {exact: false}).first().waitFor();
+    await cadence.selectOption('daily');
+    assert.equal(await dateControl.inputValue(), '30');
+    await chart.locator('svg.recharts-surface').first().hover({position: {x: 310, y: 80}});
     await chart.locator('.recharts-tooltip-wrapper').getByText(w.day, {exact: false}).first().waitFor();
+    await cadence.selectOption('weekly');
     assert.match(await chart.locator('.chart-legend').innerText(), /BRG-03/);
     await p.locator('.demo-demand-controls').getByRole('checkbox', {name: /SNS-04/}).check();
     assert.equal(await lines.count(), 4);

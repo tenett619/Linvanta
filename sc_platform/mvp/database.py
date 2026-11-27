@@ -9,11 +9,11 @@ from os import close
 from sqlalchemy import create_engine, event, inspect
 from sqlalchemy.orm import Session
 
-from .demo_fixtures import DEMO_DATE, seed
-from .models import Base
+from .demo_fixtures import DEMO_DATE, demand_history, seed, v2_demand_history
+from .models import Base, Demand
 
 DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "simulation.sqlite3"
-FIXTURE_VERSION = 2
+FIXTURE_VERSION = 3
 logger = logging.getLogger(__name__)
 
 
@@ -43,9 +43,9 @@ def migrate(engine):
     with engine.begin() as connection:
         connection.exec_driver_sql("BEGIN IMMEDIATE")
         version = _version(connection)
-        if version in (1, FIXTURE_VERSION):
-            if version == 1:
-                logger.info("Keeping Demo fixtures v1. Stop Linvanta and run python -m sc_platform.mvp.database --refresh to upgrade.")
+        if version in (1, 2, FIXTURE_VERSION):
+            if version == 2:
+                logger.info("Keeping Demo fixtures v2. Stop Linvanta and run python -m sc_platform.mvp.database --refresh to update synthetic demand.")
             return
         if version != 0 or inspect(connection).get_table_names():
             raise RuntimeError(f"Refusing to initialize an unrecognized Demo database (version {version})")
@@ -55,8 +55,8 @@ def migrate(engine):
 
 
 def refresh_demo(path: Path) -> Path | None:
-    """Upgrade known v1 fixtures with a consistent SQLite backup and atomic writes."""
-    if not path.is_file() or path.is_symlink():
+    """Replace unchanged v2 demand fixtures after a validated SQLite backup."""
+    if not path.is_file() or path.is_symlink() or path.stat().st_nlink != 1:
         raise ValueError("Refresh requires an existing regular Demo database")
     engine = open_database(path)
     try:
@@ -64,15 +64,25 @@ def refresh_demo(path: Path) -> Path | None:
             connection.exec_driver_sql("BEGIN IMMEDIATE")
             version = _version(connection)
             schema = inspect(connection)
-            if version not in (1, FIXTURE_VERSION) or set(schema.get_table_names()) != set(Base.metadata.tables):
+            if version not in (1, 2, FIXTURE_VERSION) or set(schema.get_table_names()) != set(Base.metadata.tables):
                 raise ValueError("Not a recognized Demo fixture database")
             for table in Base.metadata.tables.values():
                 if {col["name"] for col in schema.get_columns(table.name)} != set(table.columns.keys()):
                     raise ValueError(f"Unexpected Demo table layout: {table.name}")
             if version == FIXTURE_VERSION:
                 return None
+            if version == 1:
+                raise ValueError("Demo v1 is preserved. Use an isolated fresh Demo to run v3.")
             if connection.exec_driver_sql("SELECT name FROM sqlite_schema WHERE type IN ('view', 'trigger')").first():
-                raise ValueError("Refusing to replace Demo fixtures with unexpected views or triggers")
+                raise ValueError("Unexpected Demo views or triggers; no fixture rows changed")
+
+            demand = Demand.__table__
+            existing = connection.execute(
+                demand.select().with_only_columns(demand.c.sku, demand.c.day, demand.c.units)
+                .order_by(demand.c.sku, demand.c.day)
+            ).all()
+            if existing != sorted(v2_demand_history()):
+                raise ValueError("Demo demand has local changes or differs from v2 fixtures; no rows changed")
 
             timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
             fd, name = mkstemp(prefix=f"{path.name}.backup-{timestamp}-", dir=path.parent)
@@ -90,9 +100,11 @@ def refresh_demo(path: Path) -> Path | None:
                 backup.unlink(missing_ok=True)
                 raise
 
-            for table in reversed(Base.metadata.sorted_tables):
-                connection.execute(table.delete())
-            _load_fixtures(connection)
+            connection.execute(demand.delete())
+            connection.execute(demand.insert(), [
+                {"sku": sku, "day": day, "units": units} for sku, day, units in demand_history()
+            ])
+            connection.exec_driver_sql(f"PRAGMA user_version = {FIXTURE_VERSION}")
         return backup
     finally:
         engine.dispose()

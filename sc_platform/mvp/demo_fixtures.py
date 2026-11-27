@@ -1,4 +1,4 @@
-"""Version 2 fixtures for the standalone synthetic operations snapshot."""
+"""Version 3 fixtures for the standalone synthetic operations snapshot."""
 
 from datetime import date, timedelta
 from random import Random
@@ -21,8 +21,8 @@ PRODUCTS = (
 )
 
 
-def demand_history():
-    """Daily component consumption with common plant effects and local variation."""
+def v2_demand_history():
+    """Exact previous demand fixture, used to detect edits before refresh."""
     plant_rng = Random(DEMAND_SEED)
     # Sustained softer order intake and one short recovery period across the plant.
     plant_effects = [plant_rng.uniform(.94, 1.06) for _ in range(HISTORY_DAYS)]
@@ -41,6 +41,50 @@ def demand_history():
             level = base * (1 + trend * (i / (HISTORY_DAYS - 1) - .5))
             qty = level * weekdays[weekday] * plant * shift * local * event
             yield sku, day, max(0, round(qty * (1 + rng.triangular(-noise, noise))))
+
+
+
+# Monday through Sunday. Schedules represent separate synthetic production cells.
+# Motors run mostly weekdays; boards have a Saturday test shift; bearings and
+# connectors feed lines with weekend coverage; couplings have a Mon–Thu schedule.
+OPERATING_PROFILES = {
+    "MTR-01": ((1.22, 1.06, .99, 1.17, .82, .20, .07), .27),
+    "PCB-02": ((.81, 1.07, 1.23, 1.04, .92, 1.12, .24), .32),
+    "BRG-03": ((.97, 1.05, .96, 1.05, 1.01, .99, .93), .18),
+    "SNS-04": ((.76, 1.24, .86, 1.23, 1.04, .66, 1.06), .34),
+    "CON-05": ((1.02, .92, 1.07, .92, 1.01, 1.04, 1.02), .23),
+    "CPL-06": ((1.11, 1.25, 1.19, 1.03, .31, .07, .03), .30),
+    "PNE-07": ((.89, .79, 1.20, 1.07, 1.12, .89, .47), .33),
+}
+
+
+def demand_history():
+    """Synthetic component demand, with independent operating changes by SKU."""
+    first_weekday = date.fromisoformat(DEMO_DATE).weekday() - HISTORY_DAYS
+    plant_rng = Random(DEMAND_SEED + 3_000)
+    plant_effects = [plant_rng.uniform(.96, 1.04) for _ in range(HISTORY_DAYS)]
+
+    for index, (sku, _, _, base, noise, trend, spike) in enumerate(PRODUCTS):
+        rng = Random(DEMAND_SEED + 3_001 + index)
+        schedule, swing = OPERATING_PROFILES[sku]
+        weeks = [rng.uniform(1 - swing, 1 + swing) for _ in range(HISTORY_DAYS // 7)]
+        slowdown_start = rng.randrange(14, 74)
+        slowdown_end = slowdown_start + rng.randint(5, 12)
+        growth_start = rng.randrange(slowdown_end, HISTORY_DAYS - 12)
+        reduced_capacity, new_capacity = rng.uniform(.58, .82), rng.uniform(1.08, 1.35)
+        operating_days = [i for i in range(4, HISTORY_DAYS)
+                          if schedule[(first_weekday + i) % 7] >= .60]
+        batches = {i: rng.uniform(.9, 1.7) * spike * base
+                   for i in rng.sample(operating_days, rng.randint(3, 5))}
+        for i, plant in enumerate(plant_effects):
+            weekday = (first_weekday + i) % 7
+            capacity = reduced_capacity if slowdown_start <= i < slowdown_end else 1
+            if i >= growth_start:
+                capacity *= new_capacity
+            level = base * (1 + trend * (i / (HISTORY_DAYS - 1) - .5))
+            regular = level * schedule[weekday] * weeks[i // 7] * capacity * plant
+            normal_variation = 1 + rng.triangular(-noise, noise)
+            yield sku, i - HISTORY_DAYS, max(0, round(regular * normal_variation + batches.get(i, 0)))
 
 
 def seed(session):

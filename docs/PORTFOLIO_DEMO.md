@@ -6,9 +6,19 @@ Follow the [fresh-clone startup instructions](../README.md#run-the-standalone-de
 FastAPI serves the built frontend on [localhost:8502](http://127.0.0.1:8502/).
 The app opens on the English Demo dashboard by default. A saved language
 selection persists for the same browser origin. On a new database, check
-for the **SYNTHETIC** disclosure and the demand chart. Demo v2 includes
+for the **SYNTHETIC** disclosure and the demand chart. Demo v3 includes
 112 days of demand for seven industrial SKUs, or 784 SKU-day observations.
-**Latest 30 days** and the SKU checkboxes change the chart selection only.
+Weekly Sunday–Saturday totals are the default. **Aggregation** switches
+between weekly totals and daily observations. **Last 30 days** filters before
+aggregation, so a boundary week may include fewer than seven days. The SKU
+checkboxes change only the series shown.
+
+The synthetic series simulates separate production cells. Motors and
+couplings run mostly on weekdays, boards have a Saturday shift, and
+connectors and bearings have weekend coverage. Fixed seeds make the
+SKU-specific weekly workload, daily variation, batch demand and operating
+changes reproducible. The Demo scenario still reads daily observations.
+See the [safe v2 refresh](../README.md#synthetic-demand-history) for existing stores.
 
 Manufacturing analysis uses a separate synthetic dataset. **Scenario Analysis**
 under Demo operates on daily Demo fixture data, while **Scenario Analysis**
@@ -19,8 +29,8 @@ and AI Analyst are optional and need separate data or services.
 
 **0:00–0:45 · Dashboard and language switching**\
 “Linvanta is a supply chain planning portfolio. This overview uses reproducible
-synthetic operations data. I can change the date window and the products shown
-in the demand chart. The Demo workspace switches in place among English,
+synthetic operations data. The demand chart starts with weekly totals. I can
+switch to daily observations and filter by date window or SKU. The Demo workspace switches in place among English,
 Simplified Chinese and Russian without changing SKU or supplier identifiers.”
 
 **0:45–1:35 · Plan production and material requirements**\
@@ -55,8 +65,8 @@ the data lineage, assumptions and reproducibility limits for both.”
 
 | View | Capture |
 | --- | --- |
-| English Demo Dashboard | [Overview and seven demand series](images/dashboard.png) |
-| Russian Demo Dashboard | [Locale and formatted chart labels](images/dashboard-ru.png) |
+| English Demo Dashboard | [Default weekly view and seven available SKUs](images/dashboard.png) |
+| Russian Demo Dashboard | [Weekly view and localized chart labels](images/dashboard-ru.png) |
 | Manufacturing MRP | [Production and purchase requirements](images/manufacturing-mrp.png) |
 | Inventory Optimization | [Policy and inventory-health results](images/inventory-optimization.png) |
 | Scenario Analysis | [Manufacturing scenario comparison](images/scenario-analysis.png) |

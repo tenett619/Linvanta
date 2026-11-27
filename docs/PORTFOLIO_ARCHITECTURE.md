@@ -21,7 +21,7 @@ flowchart LR
 
 | Source | Consumer | Contract |
 | --- | --- | --- |
-| Generated Demo v2 fixtures | Demo Overview, Suppliers, Procurement, Scenario Analysis | `GET /api/demo/overview` and `POST /api/demo/scenario`; local SQLite initialized on startup |
+| Generated Demo fixtures (v3 on first run) | Demo Overview, Suppliers, Procurement, Scenario Analysis | `GET /api/demo/overview` and `POST /api/demo/scenario`; local SQLite initialized on first run; chart aggregation in React |
 | Manufacturing synthetic CSVs and frozen forecasts | MRP, inventory policy, scenarios and sourcing | `/api/mrp`, `/api/inventory/optimization`, `/api/procurement`; calculation previews |
 | User-entered quotations and a bundled synthetic case | RFQ workspace | `/api/procurement/rfq/records`; dedicated local SQLite, revision and decision history; Excel generated from the saved record |
 | Independently supplied ERPNext snapshots | Optional analytics and inventory workspaces | Read-only application views; public demo ships without site data |

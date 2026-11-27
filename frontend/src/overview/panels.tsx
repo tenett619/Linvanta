@@ -1,6 +1,7 @@
 import { useLocale } from '../i18n/LocaleProvider';
 import { demoLabel, demoRisk } from '../i18n/demo-text';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { demandHistory, type Cadence } from './demand-history';
 import type { Overview } from '../overview-data';
 import { Alert, Table } from '../ui';
 import { DistributionDonut, TrendLines, ValueBars } from './charts';
@@ -89,45 +90,44 @@ export function OpenPoValue({orders}: {orders: Orders}) {
 export function DemandTrend({history, inventory}: {history: Overview['demand_history']; inventory: Overview['inventory']}) {
   const {t, dateRange, number} = useLocale();
   const [last30, setLast30] = useState(false);
+  const [cadence, setCadence] = useState<Cadence>('weekly');
   const [selection, setSelection] = useState<string[]>();
-  const byDate = new Map<string, Record<string, number>>();
-  const skus = new Set<string>();
-  for (const {date, sku, units} of history) {
-    skus.add(sku);
-    const values = byDate.get(date) ?? Object.create(null) as Record<string, number>;
-    values[sku] = units;
-    byDate.set(date, values);
-  }
-  const points = Array.from(byDate, ([date, values]) => ({date, values}))
-    .sort((left, right) => left.date.localeCompare(right.date));
-  const ordered = [...skus].sort();
-  const selected = ordered.filter(sku => (selection ?? ordered.slice(0, 3)).includes(sku));
-  const end = points.at(-1)?.date;
-  const cutoff = end && new Date(Date.parse(end + 'T00:00:00Z') - 29 * 86_400_000).toISOString().slice(0, 10);
-  const visible = last30 && cutoff ? points.filter(point => point.date >= cutoff) : points;
+  const {points, rangeStart, rangeEnd, days, skus} = useMemo(
+    () => demandHistory(history, last30, cadence), [history, last30, cadence],
+  );
+  const selected = skus.filter(sku => (selection ?? skus.slice(0, 3)).includes(sku));
+  const unit = t(cadence === 'weekly' ? 'unitsPerWeek' : 'unitsPerDay');
   const names = new Map(inventory.map(row => [row.sku, row.product]));
 
   return <section className="panel">
     <h2>{t('historicalDemand')}</h2>
     <p className="muted">{t('historicalDemandIntro')}</p>
-    {visible.length
+    {rangeStart && rangeEnd
       ? <>
-        <p className="muted">{t('coverageDays', {range: dateRange(visible[0].date, visible[visible.length - 1].date), count: number(visible.length)})}</p>
+        <p className="muted">{t('coverageDays', {range: dateRange(rangeStart, rangeEnd), count: number(days)})}</p>
         <div className="demo-demand-controls">
-          <label>{t('dateRange')} <select value={last30 ? '30' : 'all'} onChange={event => setLast30(event.target.value === '30')}>
-            <option value="all">{t('allHistory')}</option><option value="30">{t('last30')}</option>
-          </select></label>
+          <div className="demo-demand-options">
+            <label>{t('aggregation')} <select value={cadence} onChange={event =>
+              setCadence(event.target.value === 'daily' ? 'daily' : 'weekly')}>
+              <option value="weekly">{t('weekly')}</option><option value="daily">{t('daily')}</option>
+            </select></label>
+            <label>{t('dateRange')} <select value={last30 ? '30' : 'all'} onChange={event => setLast30(event.target.value === '30')}>
+              <option value="all">{t('allHistory')}</option><option value="30">{t('last30')}</option>
+            </select></label>
+          </div>
           <fieldset><legend>{t('showSkus')}</legend>
-            {ordered.map(sku => <label key={sku}>
+            {skus.map(sku => <label key={sku}>
               <input type="checkbox" checked={selected.includes(sku)} onChange={event => setSelection(
                 event.target.checked ? [...selected, sku] : selected.filter(item => item !== sku))} />
               {names.has(sku) ? sku + ' · ' + demoLabel(t, names.get(sku) ?? sku) : sku}
             </label>)}
           </fieldset>
         </div>
-        {selected.length ? <TrendLines label={t('demandChart')} data={visible}
-          series={selected.map(sku => ({sku, index: ordered.indexOf(sku), name: demoLabel(t, names.get(sku) ?? sku)}))} />
-          : <Alert tone="neutral">{t('selectSku')}</Alert>}
+        {selected.length ? <>
+          <p className="chart-unit muted">{unit}{cadence === 'weekly' && <> · {t('weeklyDemandScope')}</>}</p>
+          <TrendLines label={t('demandChart')} data={points} cadence={cadence} unit={unit}
+            series={selected.map(sku => ({sku, index: skus.indexOf(sku), name: demoLabel(t, names.get(sku) ?? sku)}))} />
+        </> : <Alert tone="neutral">{t('selectSku')}</Alert>}
       </>
       : <Alert tone="neutral">{t('noDemand')}</Alert>}
   </section>;

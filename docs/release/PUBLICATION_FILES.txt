@@ -133,6 +133,7 @@ frontend/src/optimization/optimization.css
 frontend/src/optimization/view.ts
 frontend/src/overview-data.ts
 frontend/src/overview/charts.tsx
+frontend/src/overview/demand-history.ts
 frontend/src/overview/panels.tsx
 frontend/src/procurement/ProcurementIntelligence.tsx
 frontend/src/procurement/RfqComparison.tsx
@@ -140,6 +141,7 @@ frontend/src/procurement/view.ts
 frontend/src/style.css
 frontend/src/tokens.css
 frontend/src/ui.tsx
+frontend/tests/demand-history.test.mjs
 frontend/tests/demo-overview.browser.mjs
 frontend/tests/i18n.test.mjs
 frontend/tests/mrp-scenarios.test.mjs

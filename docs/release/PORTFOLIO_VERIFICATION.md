@@ -63,9 +63,7 @@ application factory, procurement router and Procurement Intelligence component
 connect the module. The only new runtime package declaration is openpyxl in
 the core requirements. The preloaded persistent case was adapted to the
 accepted automotive requirements. The existing stateless preview sample and
-comparison contract were preserved. See the
-[complete change inventory](PORTFOLIO_CHANGED_FILES.tsv) and the
-[publication manifest](PUBLICATION_FILES.txt).
+comparison contract were preserved.
 
 | Check | RFQ candidate result |
 | --- | --- |
@@ -85,3 +83,28 @@ production build served by FastAPI and throwaway SQLite databases. ERPNext,
 Olist data, external inference and actual supplier transactions were outside
 this check. The [six current RFQ screenshots](../PORTFOLIO_DEMO.md#automotive-sourcing-walkthrough)
 were captured from that run and its exported workbook.
+
+
+## Demo v3 demand dashboard
+
+The release is based on public commit `acf4945a0294d4497255da7b43b49f812fe3542c`.
+Validation used a temporary checkout copy, the production frontend build, local
+FastAPI and isolated SQLite data. The public dashboard images show the default
+weekly chart in [English](../images/dashboard.png) and
+[Russian](../images/dashboard-ru.png).
+
+| Check | Demo v3 release result |
+| --- | --- |
+| Demand integrity | 784 synthetic observations, seven SKUs and 112 consecutive days, July 12 through October 31, 2026. No duplicate SKU/day combinations or negative quantities. |
+| Demand schedules | The ratios of mean weekend to weekday demand span 4.7%–105.8% across SKUs. The earlier shared schedule produced ratios of 38.2%–40.9%. |
+| Python regression suite | 278 passed and 12 skipped. Eleven skips need private local ERPNext snapshots and one module needs optional statsmodels. The Starlette test client emitted a deprecation warning. |
+| Frontend regression and build | 22 tests passed. TypeScript and the Vite production build passed. The main JavaScript chunk exceeds Vite's 500 kB warning threshold. |
+| Browser | Default weekly totals, daily switch, SKU and date filters, tooltip units and localized states verified in English, Simplified Chinese and Russian. Document widths matched 375, 768 and 1440 px viewports. |
+| Business regression | Four-week pooled XGBoost MRP preview retained 591 planned finished units. Inventory Optimization and historical Procurement Intelligence returned HTTP 200. RFQ creation, revisions, eligibility, restart persistence and Excel export passed. The downloaded workbook reopened with four sheets and reconciled to the synthetic quote amounts. |
+| Frozen forecast | Four-week finished-goods XGBoost WAPE recalculated from the frozen CSV as 8.07294013% across 230 observations. Manufacturing and research files retained their hashes. |
+| Database safety | Production or existing local database files were untouched. On a test copy, the explicit v2 refresh backed up the database and updated only the demand table. Edited demand and v1 were preserved. The RFQ database remained byte-identical in the Demo refresh test. |
+
+The [publication whitelist](PUBLICATION_FILES.txt) contains 275 files. The
+[change inventory](PORTFOLIO_CHANGED_FILES.tsv) contains 2 additions, 16
+modifications and zero deletions. Local databases, backups, test workbooks,
+build output and original third-party data remain outside the release.

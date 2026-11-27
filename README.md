@@ -7,7 +7,7 @@ materials to buy and a sourcing decision. Its standalone React and FastAPI demo
 runs on a fresh, reproducible **synthetic** dataset. It requires a local Python
 and Node.js runtime and runs without ERPNext, Docker or an AI service.
 
-![Linvanta Demo dashboard with synthetic demand by SKU](docs/images/dashboard.png)
+![Linvanta Demo dashboard with weekly synthetic demand by SKU](docs/images/dashboard.png)
 
 ## What you can demonstrate
 
@@ -44,6 +44,27 @@ and initializes a new local Demo SQLite store on first run. No environment
 file is required. Start with **Demo → Dashboard**, then follow the [five-minute
 walkthrough](docs/PORTFOLIO_DEMO.md). Use a fresh directory to keep demonstration
 startup separate from any existing databases.
+
+## Synthetic demand history
+
+Demo v3 contains 112 days of synthetic component demand for seven SKUs. The
+chart defaults to Sunday–Saturday totals. Use **Aggregation** to switch to
+daily observations and **Date range** and **Show SKUs** to narrow the chart.
+Weekly totals at the edge of a filtered range use the selected dates only.
+
+New Demo databases initialize with v3. Startup preserves existing databases.
+To refresh stock v2 demand fixtures, stop Linvanta and run from the project
+root:
+
+```sh
+.venv/bin/python -B -m sc_platform.mvp.database --refresh
+```
+
+The command validates the v2 demand, backs up the entire Demo database beside
+`data/simulation.sqlite3`, checks backup integrity, and replaces only
+`demand_history` in one transaction. Modified demand and v1 databases are
+preserved. Use a separate fresh checkout for v3 in those cases. RFQ uses its
+own SQLite file.
 
 ## Compare automotive supplier quotations
 

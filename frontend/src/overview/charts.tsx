@@ -1,4 +1,5 @@
 import { useLocale } from '../i18n/LocaleProvider';
+import type { Cadence, DemandPoint } from './demand-history';
 import {
   Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
@@ -69,11 +70,11 @@ export function ValueBars({label, items, formatValue}: {
   </div>;
 }
 
-export function TrendLines({label, data, series}: {
-  label: string; data: {date: string; values: Record<string, number>}[];
+export function TrendLines({label, data, cadence, unit, series}: {
+  label: string; data: DemandPoint[]; cadence: Cadence; unit: string;
   series: {sku: string; index: number; name: string}[];
 }) {
-  const {t, number, date, shortDate} = useLocale();
+  const {number, date, dateRange, shortDate} = useLocale();
   const lines = series.map(({sku, index, name}) => ({
     sku, label: name === sku ? sku : sku + ' · ' + name, color: palette[index % palette.length],
   }));
@@ -83,12 +84,15 @@ export function TrendLines({label, data, series}: {
         <CartesianGrid vertical={false} stroke="var(--line)" />
         <XAxis dataKey="date" tickFormatter={shortDate} tick={axis}
           interval="preserveStartEnd" minTickGap={34} tickLine={false} axisLine={false} />
-        <YAxis width={36} allowDecimals={false} domain={[0, 'auto']} tickFormatter={number} tick={axis} tickLine={false} axisLine={false} />
-        <Tooltip {...tooltip} labelFormatter={value => date(String(value))}
-          formatter={value => `${number(Number(value))} ${t('unitsPerDay')}`} />
+        <YAxis width={42} allowDecimals={false} domain={[0, 'auto']} tickFormatter={number} tick={axis} tickLine={false} axisLine={false} />
+        <Tooltip {...tooltip} labelFormatter={(value, entries) => {
+          const end = entries[0]?.payload?.through;
+          return cadence === 'weekly' && end && end !== String(value)
+            ? dateRange(String(value), end) : date(String(value));
+        }} formatter={value => `${number(Number(value))} ${unit}`} />
         {lines.map(({sku, label, color}) => <Line key={sku} name={label}
           dataKey={(point: typeof data[number]) => point.values[sku]} stroke={color}
-          strokeWidth={2} dot={false} activeDot={{r: 4}} isAnimationActive={false} />)}
+          strokeWidth={2} dot={data.length === 1 ? {r: 3} : false} activeDot={{r: 4}} isAnimationActive={false} />)}
       </LineChart>
     </ResponsiveContainer>
     <SeriesLegend items={lines} />

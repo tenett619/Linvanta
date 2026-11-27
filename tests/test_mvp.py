@@ -2,7 +2,8 @@ import sqlite3
 from collections import Counter, defaultdict
 from contextlib import closing
 from datetime import date, timedelta
-from statistics import mean
+from itertools import combinations
+from statistics import correlation, mean
 
 import pytest
 from sqlalchemy.orm import Session
@@ -11,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from sc_platform.mvp.api import create_app
 from sc_platform.mvp import database
-from sc_platform.mvp.demo_fixtures import demand_history
+from sc_platform.mvp.demo_fixtures import demand_history, v2_demand_history
 from sc_platform.mvp.repository import load_snapshot
 from sc_platform.mvp.service import overview
 
@@ -41,7 +42,7 @@ def test_dashboard_and_repeatable_database(tmp_path):
             (data["date"],),
         ).fetchall()
         assert len(records) == 784
-        assert connection.execute("PRAGMA user_version").fetchone() == (2,)
+        assert connection.execute("PRAGMA user_version").fetchone() == (3,)
         assert data["demand_history"] == [
             {"sku": sku, "date": date, "units": units} for sku, date, units in records
         ]
@@ -78,20 +79,32 @@ def test_demand_profiles_are_repeatable_distinct_and_not_periodic():
         assert units >= 0 and day not in profiles[sku]
         profiles[sku][day] = units
     assert len(profiles) == 7
-    levels = set()
     anchor = date(2026, 11, 1)
-    for profile in profiles.values():
+    weekend_ratios = {}
+    for sku, profile in profiles.items():
         assert sorted(profile) == list(range(-112, 0))
         values = list(profile.values())
-        # Reject both the old five-day cycle and a repeated fixed weekday curve.
-        for offset in (5, 7):
-            assert sum(a != b for a, b in zip(values, values[offset:])) > len(values) // 2
-        weekday_groups = defaultdict(list)
+        assert all(type(value) is int and value >= 0 for value in values)
+        assert sum(a != b for a, b in zip(values, values[7:])) > len(values) // 2
+        groups = defaultdict(list)
         for day, qty in profile.items():
-            weekday_groups[(anchor + timedelta(days=day)).weekday() >= 5].append(qty)
-        assert mean(weekday_groups[True]) < mean(weekday_groups[False]) * .65
-        levels.add(round(mean(values), 1))
-    assert len(levels) == 7
+            groups[(anchor + timedelta(days=day)).weekday() >= 5].append(qty)
+        weekend_ratios[sku] = mean(groups[True]) / mean(groups[False])
+    assert weekend_ratios["CPL-06"] < .15
+    assert .55 < weekend_ratios["PCB-02"] < .80
+    assert weekend_ratios["BRG-03"] > .85
+    assert weekend_ratios["CON-05"] > 1
+
+    old = defaultdict(list)
+    for sku, _, units in v2_demand_history():
+        old[sku].append(units)
+
+    def average_pairwise_correlation(series):
+        return mean(correlation(a, b) for a, b in combinations(series, 2))
+
+    assert average_pairwise_correlation([list(p.values()) for p in profiles.values()]) < (
+        average_pairwise_correlation(old.values()) / 2
+    )
 
 
 def test_operational_statuses_and_warnings_reconcile(tmp_path):
@@ -131,49 +144,75 @@ def test_operational_statuses_and_warnings_reconcile(tmp_path):
         engine.dispose()
 
 
-def make_legacy(path):
+def make_v2_database(path):
     engine = database.open_database(path)
     database.migrate(engine)
     engine.dispose()
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("PRAGMA journal_mode = WAL")
-        db.execute("PRAGMA user_version = 1")
-        db.execute("DELETE FROM demand_history WHERE day < -30")
+        db.execute("PRAGMA user_version = 2")
+        db.execute("DELETE FROM demand_history")
+        db.executemany("INSERT INTO demand_history (sku, day, units) VALUES (?, ?, ?)", v2_demand_history())
         db.execute("UPDATE inventory SET available = 12 WHERE id = 1")
 
 
-def test_existing_demo_backed_up_then_refreshed_once(tmp_path):
+def test_v2_refresh_backs_up_and_only_replaces_demo_demand(tmp_path):
     path = tmp_path / "demo.sqlite3"
-    make_legacy(path)
+    make_v2_database(path)
     with TestClient(create_app(path)) as client:
-        assert len(client.get("/api/demo/overview").json()["demand_history"]) == 210
+        old_data = client.get("/api/demo/overview").json()
+        assert old_data["demand_history"][0]["units"] == sorted(v2_demand_history())[0][2]
+        assert client.post("/api/procurement/rfq/records/demo").status_code == 201
+    rfq_path = tmp_path / "rfq.sqlite3"
+    rfq_before = rfq_path.read_bytes()
     assert not list(tmp_path.glob("*.backup-*"))
     backup = database.refresh_demo(path)
     assert backup and backup.name.startswith("demo.sqlite3.backup-")
     with closing(sqlite3.connect(backup)) as old:
         assert old.execute("PRAGMA integrity_check").fetchone() == ("ok",)
-        assert old.execute("PRAGMA user_version").fetchone() == (1,)
+        assert old.execute("PRAGMA user_version").fetchone() == (2,)
         assert old.execute("SELECT available FROM inventory WHERE id = 1").fetchone() == (12,)
-        assert old.execute("SELECT count(*) FROM demand_history").fetchone() == (210,)
+        assert old.execute("SELECT sku, day, units FROM demand_history ORDER BY sku, day").fetchall() == sorted(v2_demand_history())
     with TestClient(create_app(path)) as client:
-        assert len(client.get("/api/demo/overview").json()["demand_history"]) == 784
+        new_data = client.get("/api/demo/overview").json()
+    assert len(new_data["demand_history"]) == 784
+    assert new_data.pop("demand_history") != old_data.pop("demand_history")
+    assert new_data == old_data
+    assert rfq_path.read_bytes() == rfq_before
     assert database.refresh_demo(path) is None
     assert list(tmp_path.glob("*.backup-*")) == [backup]
 
 
+@pytest.mark.parametrize("edit, message", [
+    ("UPDATE demand_history SET units = units + 1 WHERE sku = 'MTR-01' AND day = -1", "local changes"),
+    ("DELETE FROM demand_history WHERE day = -1", "local changes"),
+    ("PRAGMA user_version = 1", "Demo v1 is preserved"),
+])
+def test_refresh_does_not_overwrite_custom_or_legacy_data(tmp_path, edit, message):
+    path = tmp_path / "demo.sqlite3"
+    make_v2_database(path)
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute(edit)
+    before = path.read_bytes()
+    with pytest.raises(ValueError, match=message):
+        database.refresh_demo(path)
+    assert path.read_bytes() == before
+    assert not list(tmp_path.glob("*.backup-*"))
+
+
 def test_failed_refresh_rolls_back_and_preserves_backup(tmp_path, monkeypatch):
     path = tmp_path / "demo.sqlite3"
-    make_legacy(path)
+    make_v2_database(path)
 
-    def broken_seed(session):
+    def broken_history():
         raise RuntimeError("fixture failure")
 
-    monkeypatch.setattr(database, "seed", broken_seed)
+    monkeypatch.setattr(database, "demand_history", broken_history)
     with pytest.raises(RuntimeError, match="fixture failure"):
         database.refresh_demo(path)
     with closing(sqlite3.connect(path)) as db:
-        assert db.execute("SELECT count(*) FROM demand_history").fetchone() == (210,)
-        assert db.execute("PRAGMA user_version").fetchone() == (1,)
+        assert db.execute("SELECT count(*) FROM demand_history").fetchone() == (784,)
+        assert db.execute("PRAGMA user_version").fetchone() == (2,)
     assert len(list(tmp_path.glob("*.backup-*"))) == 1
 
 
