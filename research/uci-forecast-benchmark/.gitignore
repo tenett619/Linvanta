@@ -1,0 +1,13 @@
+.venv/
+.tmp/
+.cache/
+.home/
+runtime/
+data/raw/
+data/processed/
+audit/*
+!audit/acquisition.json
+!audit/check_acquisition.py
+!audit/snapshot.py
+__pycache__/
+.DS_Store

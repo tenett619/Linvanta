@@ -23,7 +23,7 @@ Generator, validation, model and application source code is covered by the root
 [MIT License](LICENSE), not this data license. Material owned by third parties is
 excluded from both original-material grants and retains its own applicable terms.
 The historical Plotly HTML is not distributed and is not covered by this grant.
-The five screenshots have separate publication authorization as described in
+The portfolio screenshots have separate publication scope as described in
 [third-party and asset notices](THIRD_PARTY_NOTICES.md); this data license does
 not grant general reuse rights to the screenshot images.
 

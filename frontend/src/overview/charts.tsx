@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/LocaleProvider';
 import {
   Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
@@ -6,8 +7,6 @@ import {
 type Item = {label: string; value: number; color?: string};
 const palette = ['var(--accent)', 'var(--chart-teal)', 'var(--chart-violet)', 'var(--chart-slate)',
   '#b45309', '#be185d', '#427322'];
-const number = new Intl.NumberFormat('zh-CN');
-const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 const axis = {fill: 'var(--muted)', fontSize: 11};
 const tooltip = {
   contentStyle: {
@@ -26,11 +25,12 @@ function SeriesLegend({items}: {items: {label: string; color: string; detail?: s
 }
 
 export function DistributionDonut({label, items, unit}: {label: string; items: Item[]; unit: string}) {
+  const {t, number, percent} = useLocale();
   const total = items.reduce((sum, item) => sum + item.value, 0);
   const colors = items.map((item, index) => item.color ?? palette[index % palette.length]);
   const detail = (value: number) => {
     const share = total ? value / total : 0;
-    return `${number.format(value)} ${unit} · ${(share * 100).toFixed(1)}%`;
+    return `${number(value)} ${unit} · ${percent(share)}`;
   };
 
   return <div className="chart-block" role="group" aria-label={label}>
@@ -44,7 +44,7 @@ export function DistributionDonut({label, items, unit}: {label: string; items: I
           <Tooltip {...tooltip} formatter={value => detail(Number(value))} />
         </PieChart>
       </ResponsiveContainer>
-      <div className="donut-total"><strong>{number.format(total)}</strong><span>合计 · {unit}</span></div>
+      <div className="donut-total"><strong>{number(total)}</strong><span>{t('total')} · {unit}</span></div>
     </div>
     <SeriesLegend items={items.map((item, index) => ({...item, color: colors[index], detail: detail(item.value)}))} />
   </div>;
@@ -53,15 +53,16 @@ export function DistributionDonut({label, items, unit}: {label: string; items: I
 export function ValueBars({label, items, formatValue}: {
   label: string; items: Item[]; formatValue: (value: number) => string;
 }) {
+  const {t, compactMoney} = useLocale();
   return <div className="chart-block" role="group" aria-label={label}>
     <ResponsiveContainer width="100%" height={Math.max(188, items.length * 48 + 48)}>
       <BarChart data={items} layout="vertical" margin={{right: 16}}>
         <CartesianGrid stroke="var(--line)" horizontal={false} />
-        <XAxis type="number" tick={axis} tickFormatter={value => '$' + compact.format(value)}
+        <XAxis type="number" tick={axis} tickFormatter={compactMoney}
           axisLine={false} tickLine={false} minTickGap={22} />
         <YAxis type="category" dataKey="label" width={105} tick={axis} axisLine={false} tickLine={false} />
         <Tooltip {...tooltip} cursor={{fill: 'var(--surface-muted)'}} formatter={value => formatValue(Number(value))} />
-        <Bar dataKey="value" name="未完成采购金额" fill="var(--accent)" radius={[0, 5, 5, 0]}
+        <Bar dataKey="value" name={t('openValue')} fill="var(--accent)" radius={[0, 5, 5, 0]}
           maxBarSize={22} isAnimationActive={false} />
       </BarChart>
     </ResponsiveContainer>
@@ -72,6 +73,7 @@ export function TrendLines({label, data, series}: {
   label: string; data: {date: string; values: Record<string, number>}[];
   series: {sku: string; index: number; name: string}[];
 }) {
+  const {t, number, date, shortDate} = useLocale();
   const lines = series.map(({sku, index, name}) => ({
     sku, label: name === sku ? sku : sku + ' · ' + name, color: palette[index % palette.length],
   }));
@@ -79,11 +81,11 @@ export function TrendLines({label, data, series}: {
     <ResponsiveContainer width="100%" height={256}>
       <LineChart data={data} margin={{left: 0, right: 16, top: 8}}>
         <CartesianGrid vertical={false} stroke="var(--line)" />
-        <XAxis dataKey="date" tickFormatter={date => date.slice(5)} tick={axis}
+        <XAxis dataKey="date" tickFormatter={shortDate} tick={axis}
           interval="preserveStartEnd" minTickGap={34} tickLine={false} axisLine={false} />
-        <YAxis width={36} allowDecimals={false} domain={[0, 'auto']} tick={axis} tickLine={false} axisLine={false} />
-        <Tooltip {...tooltip} labelFormatter={date => String(date)}
-          formatter={value => `${number.format(Number(value))} 件／日`} />
+        <YAxis width={36} allowDecimals={false} domain={[0, 'auto']} tickFormatter={number} tick={axis} tickLine={false} axisLine={false} />
+        <Tooltip {...tooltip} labelFormatter={value => date(String(value))}
+          formatter={value => `${number(Number(value))} ${t('unitsPerDay')}`} />
         {lines.map(({sku, label, color}) => <Line key={sku} name={label}
           dataKey={(point: typeof data[number]) => point.values[sku]} stroke={color}
           strokeWidth={2} dot={false} activeDot={{r: 4}} isAnimationActive={false} />)}

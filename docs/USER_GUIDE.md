@@ -1,15 +1,13 @@
 # Linvanta user guide
 
-This guide follows the current React navigation in `frontend/src/main.tsx`.
-Phase 1 checked source code and existing evidence only: no browser, external
-service, application build or new regression run was performed. The interactions
-below are demonstrations to perform, not a claim of fresh browser verification.
-Historical ERPNext/Olist figures are reference values from earlier local audits;
-verify the selected snapshot and filters before comparing them.
+This guide describes the application views and their data requirements.
+For the verified standalone presentation, see the [portfolio demo script](PORTFOLIO_DEMO.md).
+ERPNext and Olist figures are historical references from separate local audits.
+Verify the active snapshot and filters before using them for any comparison.
 
 ## Open the application and choose a data domain
 
-Follow the [README quick start](../README.md#quick-start-standalone-planning-demo),
+Follow the [README quick start](../README.md#run-the-standalone-demo),
 then open [Linvanta](http://127.0.0.1:8502/). The sidebar has five workspaces:
 
 | Sidebar label | What it contains | Data needed |
@@ -18,9 +16,9 @@ then open [Linvanta](http://127.0.0.1:8502/). The sidebar has five workspaces:
 | **Manufacturing MRP** | MRP preview, **Inventory Policy Integration**, **Scenario Analysis**, collapsed **Procurement Intelligence · supplier evaluation and MRP sourcing** | Frozen SYNTHETIC manufacturing CSVs and published forecasts. |
 | **Inventory Optimization** | Standalone inventory policies, health table and ABC/XYZ | Same independent SYNTHETIC manufacturing dataset. |
 | **Olist Analytics** | Five independent e-commerce views | Local historical Olist DuckDB, optional DuckDB dependency. |
-| **Demo** (default) | **总览**, **供应商**, **采购**, **情景模拟** | Demo SQLite fixtures. |
+| **Demo** (default) | **Dashboard**, **Suppliers**, **Procurement**, **Scenario Analysis** | Demo SQLite fixtures. |
 
-A fresh clone opens the offline **Demo → 总览** dashboard. Select
+A fresh clone opens the offline **Demo → Dashboard** dashboard. Select
 **Manufacturing MRP** or **Inventory Optimization** for manufacturing planning.
 ERPNext/Olist databases are not included, so their optional workspaces may
 report unavailable data. Do not substitute
@@ -30,13 +28,13 @@ are independent, even when their values happen to match.
 ## Installation profiles and scripts
 
 For a new standalone React/manufacturing setup, use
-`requirements-core.txt` from the [README quick start](../README.md#quick-start-standalone-planning-demo).
+`requirements-core.txt` from the [README quick start](../README.md#run-the-standalone-demo).
 It declares FastAPI, Pydantic 2 and Uvicorn plus the existing runtime services.
 The original `requirements.txt` remains the compatibility profile including the
 legacy Streamlit runtime. Backend regression tests use `requirements-dev.txt`;
 DuckDB analytics use `data/olist/requirements.txt`. Model fitting has its separate
 `evaluation/requirements.txt` profile and is not required to display frozen forecasts.
-No package installation or clean-machine reproduction was verified in Phase 3.
+The portfolio verification uses an isolated application copy with existing dependencies.
 
 Frontend engines declare Node.js >=22.12.0 and npm >=10, with npm 11.20.0 recorded
 as the package-manager reference. From the repository root:
@@ -47,8 +45,8 @@ npm --prefix frontend test
 npm --prefix frontend run build
 ```
 
-These are later verification commands, not commands executed in Phase 3. The test
-script uses the existing Node tests and excludes `intelligence.browser.mjs`.
+These commands run the existing Node tests, TypeScript checks and build.
+Browser acceptance scripts run separately with Playwright and Chrome.
 Serve the production build with the README FastAPI command on port 8502.
 `npm --prefix frontend run dev` and `npm --prefix frontend run preview` are Vite
 asset tools only: no `/api` proxy is configured, so they are not the full demo path.
@@ -219,12 +217,15 @@ writes or synchronization are available through these chat tools.
 
 ## Demo simulated operations
 
-| Page and how to open | Try this | Expected result and limits |
+Use the header language selector to switch among English, Simplified Chinese and
+Russian. It preserves the active view and saves the preference for later visits.
+
+| Demo view | Try this | Expected result and limits |
 | --- | --- | --- |
-| **Demo → 总览** | Read the KPI cards. Hover over the demand lines, then compare the warehouse and order-status charts with the inventory and open-order tables. Read 待跟进事项 and 在途到货异常. | Three suppliers, three open POs, 295 available units, two in-transit orders, one ETA exception, three follow-up items. Shanghai has 190 units and Suzhou has 105. PO #1002 is due October 31 and expected November 4. The charts and lists describe a fixed simulation. Follow-up items are informational. |
-| **Demo → 供应商** | Find Rhein Motion and Kansai Components. Compare the price, lead time and on-time / received columns. | Three suppliers. Rhein has 0/1 on-time and a 12-day configured lead time, Kansai 1/1 and eight days. Penang has no received sample and one overdue open order. The table has fixed columns and no search, sort or supplier drill-down. |
-| **Demo → 采购** | Find PO #1002 and compare its due date, ETA and status. Compare with received PO #1004. | Five POs. #1002 is overdue with 220 PCB-02 at USD 45 each. Two are received and three are open. This table supports inspection only. |
-| **Demo → 情景模拟** | Select MTR-01, 供应商交付延期, Rhein Motion and seven days. Click 运行模拟. Then select 运输延期 and PO #1001, or 需求增加 and 7%. | Baseline is 100% fulfilled with five units left. Either seven-day delay yields 55 unmet units, 60.7% fulfillment and USD 1,650 estimated premium. Seven percent more demand yields five unmet units, 96.7% fulfillment and USD 150 estimated premium. Changing inputs clears the previous result. This is a 14-day comparison using pooled demo inventory and mean historical demand. |
+| Dashboard | Select Latest 30 days, toggle SKU checkboxes and hover over the chart. Inspect warehouse distribution, open orders and follow-up items. | Fresh Demo v2 reports 1,177 inventory units, five suppliers and eight open orders. The full range includes 112 days and 784 observations. |
+| Suppliers | Compare lead times, price evidence and on-time counts. | Five supplier rows are available. A missing receipt sample is disclosed. |
+| Procurement | Compare due dates, ETA and received status. | The fixture contains 16 purchase orders, eight open. The table supports inspection. |
+| Scenario Analysis | Choose a SKU and demand increase or delay, then run the simulation. | The 14-day comparison uses pooled Demo inventory and trailing demand. Changing inputs clears the previous result. |
 
 ## ERPNext operational inventory
 

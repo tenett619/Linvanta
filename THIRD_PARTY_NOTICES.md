@@ -35,18 +35,15 @@ withheld pending review of its exact vendor notices. Its checksum is retained
 in the original evaluation manifest for provenance, not as a download link.
 The integration/plotting source is not a redistribution license for those products.
 
-## Five demonstration screenshots
+## UCI Online Retail II
 
-Linus Wang expressly approved public display of the following five synthetic-data
-screenshots in the Linvanta GitHub repository:
+The independent research module publishes derived aggregate metrics, predictions
+and charts from Daqing Chen’s Online Retail II dataset, distributed by the UCI
+Machine Learning Repository under CC BY 4.0. The original workbook is excluded.
+[Dataset attribution and transformation notice](research/uci-forecast-benchmark/DATA_ATTRIBUTION.md)
 
-- [Dashboard](docs/images/dashboard.png)
-- [Manufacturing MRP](docs/images/manufacturing-mrp.png)
-- [Inventory Optimization](docs/images/inventory-optimization.png)
-- [Scenario Analysis](docs/images/scenario-analysis.png)
-- [Procurement Intelligence](docs/images/procurement-intelligence.png)
+## Demonstration screenshots
 
-This records the approved repository-display scope. It does not create a separate
-general license to reuse the screenshot images or license any third-party marks
-or embedded elements. Screenshots depict synthetic demonstrations, not live
-ERPNext data, successful AI inference or real enterprise savings.
+The six [portfolio captures](docs/PORTFOLIO_DEMO.md#screenshots) depict the
+standalone application with synthetic fixtures. They are included for portfolio
+display. Third-party marks and embedded elements retain their respective rights.

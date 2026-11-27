@@ -1,0 +1,10 @@
+{
+  "publisher": "UCI Machine Learning Repository",
+  "official_archive_reference": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "mirror_download_url": "https://api.github.com/repos/DiogoRibeiro7/data/contents/datasets/online-retail-ii/raw/online_retail_II.xlsx?ref=main",
+  "workbook_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "published_sha256_reference": "https://raw.githubusercontent.com/DiogoRibeiro7/data/main/datasets/online-retail-ii/metadata.yaml",
+  "workbook_bytes": 45622278,
+  "official_workbook_crc32": "e51262e5",
+  "official_prefix_bytes_verified": 21860301
+}

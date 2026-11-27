@@ -1,63 +1,72 @@
+import { useLocale } from '../i18n/LocaleProvider';
+import { demoLabel, demoRisk } from '../i18n/demo-text';
 import { useState } from 'react';
 import type { Overview } from '../overview-data';
 import { Alert, Table } from '../ui';
 import { DistributionDonut, TrendLines, ValueBars } from './charts';
 
 type Orders = Overview['purchases'];
-const usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+
 
 export function InventoryDistribution({inventory}: {inventory: Overview['inventory']}) {
+  const {t, number} = useLocale();
   const warehouses = new Map<string, number>();
   for (const row of inventory) {
     warehouses.set(row.warehouse, (warehouses.get(row.warehouse) ?? 0) + row.available);
   }
 
   return <section className="panel">
-    <h2>库存分布</h2>
-    <p className="muted">按仓库比较可用件数，按 SKU 核对库存阈值。</p>
+    <h2>{t('inventory')}</h2>
+    <p className="muted">{t('inventoryIntro')}</p>
     {inventory.length ? <>
-      <DistributionDonut label="各仓可用库存件数" unit="件" items={Array.from(warehouses, ([label, value]) => ({label, value}))
+      <DistributionDonut label={t('byWarehouse')} unit={t('units')} items={Array.from(warehouses, ([label, value]) => ({label: demoLabel(t, label), value}))
         .sort((left, right) => right.value - left.value || left.label.localeCompare(right.label))} />
-      <Table headers={['仓库', 'SKU', '可用量', '安全库存', '补货点', '状态']}
-        rows={inventory.map(row => [row.warehouse, row.sku, row.available, row.safety_stock, row.reorder_level, row.warning])} />
-    </> : <Alert tone="neutral">当前没有库存记录。</Alert>}
+      <Table headers={[t('warehouse'), t('sku'), t('available'), t('safetyStock'), t('reorderPoint'), t('status')]}
+        rows={inventory.map(row => [demoLabel(t, row.warehouse), row.sku, number(row.available),
+          number(row.safety_stock), number(row.reorder_level), demoLabel(t, row.warning, 'unknownStatus')])} />
+    </> : <Alert tone="neutral">{t('noInventory')}</Alert>}
   </section>;
 }
 
 export function FollowUpQueue({risks}: {risks: Overview['risks']}) {
+  const {t} = useLocale();
   return <section className="panel">
-    <h2>待跟进事项</h2>
+    <h2>{t('followUps')}</h2>
     {risks.length
-      ? <ul className="risk-list">{risks.map((risk, index) => <li key={index}><Alert tone="warning">{risk}</Alert></li>)}</ul>
-      : <Alert tone="neutral">当前没有待跟进事项。</Alert>}
+      ? <ul className="risk-list">{risks.map((risk, index) => <li key={index}><Alert tone="warning">{demoRisk(t, risk)}</Alert></li>)}</ul>
+      : <Alert tone="neutral">{t('noRisks')}</Alert>}
   </section>;
 }
 
 export function InboundEtaExceptions({orders}: {orders: Orders}) {
+  const {t, date} = useLocale();
   const rows = orders.filter(order => order.eta_exceptions?.length).map(order =>
-    ['#' + order.id, order.supplier, order.sku, order.due, order.eta ?? '—', order.eta_exceptions.join(' · ')]);
+    ['#' + order.id, order.supplier, order.sku, date(order.due), order.eta ? date(order.eta) : '—',
+      order.eta_exceptions.map(reason => demoLabel(t, reason, 'followUp')).join(' · ')]);
 
   return <section className="panel">
-    <h2>在途到货异常</h2>
-    <p className="muted">仅包含有预计到达日期的未完成采购单，按模拟快照日期判断。</p>
+    <h2>{t('etaExceptions')}</h2>
+    <p className="muted">{t('etaIntro')}</p>
     {rows.length
-      ? <Table headers={['采购单', '供应商', 'SKU', '承诺交期', '预计到达', '异常原因']} rows={rows} />
-      : <Alert tone="neutral">当前没有在途到货异常。</Alert>}
+      ? <Table headers={[t('purchaseOrder'), t('supplier'), t('sku'), t('due'), t('eta'), t('exceptionReason')]} rows={rows} />
+      : <Alert tone="neutral">{t('noEtaExceptions')}</Alert>}
   </section>;
 }
 
 export function OpenPurchaseOrders({orders}: {orders: Orders}) {
+  const {t, date, number} = useLocale();
   return <section className="panel">
-    <h2>未完成采购单</h2>
+    <h2>{t('openOrders')}</h2>
     {orders.length
-      ? <Table headers={['采购单', '供应商', 'SKU', '数量', '承诺交期', '状态']}
+      ? <Table headers={[t('purchaseOrder'), t('supplier'), t('sku'), t('quantity'), t('due'), t('status')]}
           rows={[...orders].sort((left, right) => left.due.localeCompare(right.due) || left.id - right.id)
-            .map(order => ['#' + order.id, order.supplier, order.sku, order.quantity, order.due, order.status])} />
-      : <Alert tone="neutral">当前没有未完成采购单。</Alert>}
+            .map(order => ['#' + order.id, order.supplier, order.sku, number(order.quantity), date(order.due), demoLabel(t, order.status, 'unknownStatus')])} />
+      : <Alert tone="neutral">{t('noOpenOrders')}</Alert>}
   </section>;
 }
 
 export function OpenPoValue({orders}: {orders: Orders}) {
+  const {t, money} = useLocale();
   const values = new Map<string, number>();
   for (const order of orders) {
     const cents = order.quantity * Math.round(order.unit_price * 100);
@@ -67,17 +76,18 @@ export function OpenPoValue({orders}: {orders: Orders}) {
     .sort((left, right) => right.value - left.value || left.label.localeCompare(right.label));
 
   return <section className="panel">
-    <h2>各供应商未完成采购单金额</h2>
-    <p className="muted">订购数量 × 采购单价，以 USD 表示，未含运费和税费。</p>
-    {items.length > 0 && <p className="muted">未完成采购金额合计 · <strong>{usd.format(
+    <h2>{t('valueBySupplier')}</h2>
+    <p className="muted">{t('valueBasis')}</p>
+    {items.length > 0 && <p className="muted">{t('valueTotal')} · <strong>{money(
       Array.from(values.values()).reduce((sum, cents) => sum + cents, 0) / 100)}</strong></p>}
     {items.length
-      ? <ValueBars label="各供应商未完成采购单金额" items={items} formatValue={value => usd.format(value)} />
-      : <Alert tone="neutral">当前没有未完成采购单金额。</Alert>}
+      ? <ValueBars label={t('valueBySupplier')} items={items} formatValue={money} />
+      : <Alert tone="neutral">{t('noOpenValue')}</Alert>}
   </section>;
 }
 
 export function DemandTrend({history, inventory}: {history: Overview['demand_history']; inventory: Overview['inventory']}) {
+  const {t, dateRange, number} = useLocale();
   const [last30, setLast30] = useState(false);
   const [selection, setSelection] = useState<string[]>();
   const byDate = new Map<string, Record<string, number>>();
@@ -98,46 +108,47 @@ export function DemandTrend({history, inventory}: {history: Overview['demand_his
   const names = new Map(inventory.map(row => [row.sku, row.product]));
 
   return <section className="panel">
-    <h2>模拟历史需求</h2>
-    <p className="muted">合成每日零部件需求 · 件／日 · 按 SKU 独立显示</p>
+    <h2>{t('historicalDemand')}</h2>
+    <p className="muted">{t('historicalDemandIntro')}</p>
     {visible.length
       ? <>
-        <p className="muted">{visible[0].date} 至 {end} · {visible.length} 个记录日</p>
+        <p className="muted">{t('coverageDays', {range: dateRange(visible[0].date, visible[visible.length - 1].date), count: number(visible.length)})}</p>
         <div className="demo-demand-controls">
-          <label>日期范围 <select value={last30 ? '30' : 'all'} onChange={event => setLast30(event.target.value === '30')}>
-            <option value="all">全部历史</option><option value="30">最近 30 日</option>
+          <label>{t('dateRange')} <select value={last30 ? '30' : 'all'} onChange={event => setLast30(event.target.value === '30')}>
+            <option value="all">{t('allHistory')}</option><option value="30">{t('last30')}</option>
           </select></label>
-          <fieldset><legend>显示 SKU</legend>
+          <fieldset><legend>{t('showSkus')}</legend>
             {ordered.map(sku => <label key={sku}>
               <input type="checkbox" checked={selected.includes(sku)} onChange={event => setSelection(
                 event.target.checked ? [...selected, sku] : selected.filter(item => item !== sku))} />
-              {names.has(sku) ? sku + ' · ' + names.get(sku) : sku}
+              {names.has(sku) ? sku + ' · ' + demoLabel(t, names.get(sku) ?? sku) : sku}
             </label>)}
           </fieldset>
         </div>
-        {selected.length ? <TrendLines label="各 SKU 模拟历史需求" data={visible}
-          series={selected.map(sku => ({sku, index: ordered.indexOf(sku), name: names.get(sku) ?? sku}))} />
-          : <Alert tone="neutral">请选择要显示的 SKU。</Alert>}
+        {selected.length ? <TrendLines label={t('demandChart')} data={visible}
+          series={selected.map(sku => ({sku, index: ordered.indexOf(sku), name: demoLabel(t, names.get(sku) ?? sku)}))} />
+          : <Alert tone="neutral">{t('selectSku')}</Alert>}
       </>
-      : <Alert tone="neutral">当前没有模拟历史需求记录。</Alert>}
+      : <Alert tone="neutral">{t('noDemand')}</Alert>}
   </section>;
 }
 
 export function PurchaseOrderStatus({orders}: {orders: Orders}) {
+  const {t} = useLocale();
   const counts = new Map<string, number>();
   for (const order of orders) {
     counts.set(order.status, (counts.get(order.status) ?? 0) + 1);
   }
 
   return <section className="panel">
-    <h2>采购订单状态</h2>
-    <p className="muted">模拟快照中的全部采购单 · 每张单计一次</p>
+    <h2>{t('orderStatus')}</h2>
+    <p className="muted">{t('orderStatusIntro')}</p>
     {orders.length
-      ? <DistributionDonut label="采购订单状态分布" unit="单" items={[
+      ? <DistributionDonut label={t('orderStatusChart')} unit={t('orders')} items={[
         {label: '已收货', color: 'var(--chart-teal)'},
         {label: '待收货', color: 'var(--accent)'},
         {label: '逾期', color: '#b45309'},
-      ].filter(item => counts.has(item.label)).map(item => ({...item, value: counts.get(item.label)!}))} />
-      : <Alert tone="neutral">当前没有采购订单。</Alert>}
+      ].filter(item => counts.has(item.label)).map(item => ({...item, label: demoLabel(t, item.label, 'unknownStatus'), value: counts.get(item.label)!}))} />
+      : <Alert tone="neutral">{t('noOrders')}</Alert>}
   </section>;
 }

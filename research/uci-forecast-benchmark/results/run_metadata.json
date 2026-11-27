@@ -1,0 +1,28 @@
+{
+  "python": "3.13.17",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "config": {
+    "country": "United Kingdom",
+    "first_week": "2009-12-07",
+    "end_exclusive": "2011-12-05",
+    "horizon_weeks": 4,
+    "holdout_origins": 26,
+    "maximum_skus": 40,
+    "minimum_active_training_weeks": 40,
+    "first_sale_max_week_index": 11,
+    "season_weeks": 52,
+    "moving_average_weeks": 8,
+    "seed": 502
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "python-calamine": "0.9.1",
+    "statsmodels": "0.15.0",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2"
+  },
+  "warning_counts": {},
+  "ets_fit_warnings": [],
+  "prediction_rows": 4160,
+  "origins": 26
+}

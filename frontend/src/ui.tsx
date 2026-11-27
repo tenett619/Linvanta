@@ -8,8 +8,9 @@ export function Table({headers, rows, label}: {headers: string[]; rows: ReactNod
   </table></div>;
 }
 
-export function AppShell<Page extends string>({pages, active, onNavigate, date, source = '模拟数据', navigation, children}: {
-  pages: readonly Page[]; active: Page; onNavigate: (page: Page) => void; date?: string; source?: string; navigation?: ReactNode; children: ReactNode;
+export function AppShell<Page extends string>({pages, active, onNavigate, date, source, navigation, controls, tagline, navLabel, pageLabel, children}: {
+  pages: readonly Page[]; active: Page; onNavigate: (page: Page) => void; date?: string; source?: string; navigation?: ReactNode; controls?: ReactNode; tagline: string;
+  navLabel: string; pageLabel: (page: Page) => string; children: ReactNode;
 }) {
   return <div className="app-shell">
     <aside className="sidebar">
@@ -17,18 +18,21 @@ export function AppShell<Page extends string>({pages, active, onNavigate, date, 
         <span className="brand-mark" aria-hidden="true">▦</span>
         <div className="brand-text">
           <strong>Linvanta</strong>
-          <span>Supply Chain Intelligence</span>
+          <span>{tagline}</span>
         </div>
       </div>
-      <nav aria-label="业务模块">{pages.map(page =>
-        <button key={page} aria-current={page === active ? 'page' : undefined} onClick={() => onNavigate(page)}>{page}</button>
+      <nav aria-label={navLabel}>{pages.map(page =>
+        <button key={page} aria-current={page === active ? 'page' : undefined} onClick={() => onNavigate(page)}>{pageLabel(page)}</button>
       )}</nav>
       {navigation}
     </aside>
     <div className="workspace">
       <header className="topbar">
-        <span>Linvanta <span aria-hidden="true">/</span> <strong>{active}</strong></span>
-      <span className="badge">{source}{date && <time dateTime={date}> · {date}</time>}</span>
+        <span>Linvanta <span aria-hidden="true">/</span> <strong>{pageLabel(active)}</strong></span>
+        <div className="topbar-meta">
+          <span className="badge">{source}{date && <time dateTime={date}> · {date}</time>}</span>
+          {controls}
+        </div>
       </header>
       <main>{children}</main>
     </div>

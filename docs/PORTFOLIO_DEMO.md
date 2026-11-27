@@ -1,0 +1,66 @@
+# Standalone demo and presentation script
+
+## Before presenting
+
+Follow the [fresh-clone startup instructions](../README.md#run-the-standalone-demo).
+FastAPI serves the built frontend on [localhost:8502](http://127.0.0.1:8502/).
+The app opens on the English Demo dashboard by default. A saved language
+selection persists for the same browser origin. On a new database, check
+for the **SYNTHETIC** disclosure and the demand chart. Demo v2 includes
+112 days of demand for seven industrial SKUs, or 784 SKU-day observations.
+**Latest 30 days** and the SKU checkboxes change the chart selection only.
+
+Manufacturing analysis uses a separate synthetic dataset. **Scenario Analysis**
+under Demo operates on daily Demo fixture data, while **Scenario Analysis**
+inside Manufacturing MRP compares manufacturing planning policies. ERPNext, Olist
+and AI Analyst are optional and need separate data or services.
+
+## English demo script, about four minutes
+
+**0:00–0:45 · Dashboard and language switching**\
+“Linvanta is a supply chain planning portfolio. This overview uses reproducible
+synthetic operations data. I can change the date window and the products shown
+in the demand chart. The Demo workspace switches in place among English,
+Simplified Chinese and Russian without changing SKU or supplier identifiers.”
+
+**0:45–1:35 · Plan production and material requirements**\
+“Here I use a four-week plan starting May 18, 2026. I choose the pooled
+XGBoost forecast, leave all products in scope and explicitly assume overdue
+open work orders finish in the first week. The preview shows 591 finished units.
+The BOM and weekly netting produce material purchases of 27.373 Kg,
+332.069 Meter and 1,758 Nos. Each unit of measure stays separate.”
+
+**1:35–2:20 · Inspect inventory policy and compare the integrated plan**\
+“Inventory Optimization explains reorder points, buffers and SKU classifications.
+At the same cutoff, I use the 95% service assumption in MRP and turn on Inventory
+Policy Integration. The projected purchases become 216.479 Kg, 1,391.582 Meter
+and 5,568 Nos. The planner can see the purchase implications of the service
+assumption.”
+
+**2:20–3:25 · Compare scenarios and source evidence**\
+“The scenario preview shows how revised demand, service assumptions and
+confirmed-order delays change the plan. Procurement Intelligence then lets
+me inspect historical prices, supplier delivery samples and sourcing coverage
+for a material. An indicative allocation still needs planner review. Missing
+capacity, current approval or commercial terms are displayed as unavailable.”
+
+**3:25–4:00 · Explain the evidence**\
+“The pooled forecast recorded 8.07% four-week WAPE on the synthetic
+manufacturing holdout. In a separate Online Retail II research module,
+the moving-average baseline led the retail benchmark at 45.41% WAPE.
+These results use different datasets and targets. The repository includes
+the data lineage, assumptions and reproducibility limits for both.”
+
+## Screenshots
+
+| View | Capture |
+| --- | --- |
+| English Demo Dashboard | [Overview and seven demand series](images/dashboard.png) |
+| Russian Demo Dashboard | [Locale and formatted chart labels](images/dashboard-ru.png) |
+| Manufacturing MRP | [Production and purchase requirements](images/manufacturing-mrp.png) |
+| Inventory Optimization | [Policy and inventory-health results](images/inventory-optimization.png) |
+| Scenario Analysis | [Manufacturing scenario comparison](images/scenario-analysis.png) |
+| Procurement Intelligence | [Material-specific supplier evidence](images/procurement-intelligence.png) |
+
+The captures show the release candidate running with the synthetic data.
+See the [workflow diagram](PORTFOLIO_WORKFLOW.md) for the handoff between views.

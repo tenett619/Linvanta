@@ -1,3 +1,5 @@
+import { useLocale } from './i18n/LocaleProvider';
+
 export type Lineage = {
   domain: 'erpnext' | 'olist' | 'demo';
   source: string;
@@ -30,7 +32,19 @@ const freshness = {
   fixture: 'Demo fixture',
 };
 
+function DemoProvenance({value}: {value: Lineage}) {
+  const {t, number, date, dateRange} = useLocale();
+  return <section className="panel provenance" aria-label={t('provenance')}>
+    <div><strong>{t('fixtureSource')}</strong> <span className="badge">{t('synthetic')}</span></div>
+    <p>{value.dataset} · {t('fixtureRecords', {count: number(value.record_count)})}</p>
+    {value.as_of && <p>{t('asOf')} · <time dateTime={value.as_of}>{date(value.as_of)}</time></p>}
+    {value.coverage_start && value.coverage_end && <p>{t('demandCoverage')} · {dateRange(value.coverage_start, value.coverage_end)}</p>}
+    <p className="muted">{t('syntheticDisclosure')}</p>
+  </section>;
+}
+
 export function Provenance({value}: {value: Lineage}) {
+  if (value.domain === 'demo') return <DemoProvenance value={value}/>;
   return <section className="panel provenance" aria-label="Data provenance">
     <div><strong>{value.source}</strong> <span className="badge">{value.classification}</span></div>
     <p>{value.company && <>{value.company} · </>}{value.dataset}

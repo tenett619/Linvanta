@@ -87,3 +87,11 @@ li + li { margin-top: var(--space-2); }
   padding: var(--space-2);
 }
 .demo-demand-controls fieldset label { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+.topbar-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3); min-width: 0; }
+.language-control { display: flex; align-items: center; gap: var(--space-2); }
+.language-control select { padding: 4px 8px; color: var(--ink); }
+.overview fieldset, .overview label, .overview select, .overview input { min-width: 0; max-width: 100%; }
+.overview > .results { min-width: 0; }
+.overview .kpi-card span, .overview .notice, .overview .chart-legend li { overflow-wrap: anywhere; }
+.overview th { white-space: normal; min-width: 7rem; }

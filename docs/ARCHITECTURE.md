@@ -43,7 +43,7 @@ React 工作台通过 FastAPI 同源 API 请求数据。SQLAlchemy 模型定义�
 
 ## ERPNext 库存集成
 
-从项目根目录按 [README 的手动同步步骤](../README.md#手动同步-erpnext-库存) 执行。
+ERPNext 库存连接器需要独立授权及配置。公开的独立演示直接使用本地 Demo 数据。
 同步 CLI 加载项目根目录 `.env`，用现有只读 Integration Reader 调用 Frappe REST GET，
 读取 Company、Item Group、Warehouse、Item 和 Bin。适配器验证公司、SKU、仓库和单位，
 并以 Decimal 读取数量、估值单价和库存金额。实物库存取 `actual_qty`，预留量和预计量分别保留。
